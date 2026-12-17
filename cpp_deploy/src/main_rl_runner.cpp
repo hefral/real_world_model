@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <random>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -58,6 +59,10 @@ static void print_usage(const char* prog) {
             << "  --hz <rate>                     Control loop Hz (default: 50.0, must be >= 50.0)\n"
             << "  --settle-us <us>                I2C read settle delay in us (default: 1850 for 200kHz, 1600 for 100kHz)\n"
             << "  --move-time-ms <ms>             Servo interpolation move_time_ms (default: 20)\n"
+            << "  --explore-noise <std>           AR(1) smooth Gaussian exploration noise std on arm action [-1,1] (default: 0.0)\n"
+            << "  --explore-alpha <val>           AR(1) smoothing factor in [0, 0.98] for exploration noise (default: 0.75)\n"
+            << "  --action-scale <val>            Residual action multiplier in ppo/dry_run mode (default: 1.0)\n"
+            << "  --seed <int>                    RNG seed for exploration noise (default: 42)\n"
             << "  --mock                          Use mock I2C hardware\n"
             << "  --arm-actuate-real              REQUIRED flag to unlock real servo writes (plus interactive confirm)\n";
 }
@@ -67,7 +72,7 @@ int main(int argc, char** argv) {
   std::signal(SIGTERM, handle_sig);
 
   std::string mode = "dry_run";
-  std::string read_mode = "arm5_sync";
+  std::string read_mode = "all6";
   std::string policy_path = "models/policy_v2.bin";
   std::string traj_path = "data/val_00_id011_single_sine.csv";
   std::string calib_path = "../runtime_data/calibration.json";
@@ -75,6 +80,10 @@ int main(int argc, char** argv) {
   double loop_hz = 50.0;
   int settle_us = 1850;
   int move_time_ms = 20;
+  float explore_noise_std = 0.0f;
+  float explore_alpha = 0.75f;
+  float action_scale = 1.0f;
+  uint32_t rng_seed = 42;
   bool mock_mode = false;
   bool allow_real_actuation = false;
 
@@ -89,6 +98,10 @@ int main(int argc, char** argv) {
     else if (a == "--hz" && i + 1 < argc) loop_hz = std::stod(argv[++i]);
     else if (a == "--settle-us" && i + 1 < argc) settle_us = std::stoi(argv[++i]);
     else if (a == "--move-time-ms" && i + 1 < argc) move_time_ms = std::stoi(argv[++i]);
+    else if (a == "--explore-noise" && i + 1 < argc) explore_noise_std = std::stof(argv[++i]);
+    else if (a == "--explore-alpha" && i + 1 < argc) explore_alpha = std::stof(argv[++i]);
+    else if (a == "--action-scale" && i + 1 < argc) action_scale = std::stof(argv[++i]);
+    else if (a == "--seed" && i + 1 < argc) rng_seed = static_cast<uint32_t>(std::stoul(argv[++i]));
     else if (a == "--mock") mock_mode = true;
     else if (a == "--arm-actuate-real") allow_real_actuation = true;
     else if (a == "-h" || a == "--help") {
@@ -200,8 +213,16 @@ int main(int argc, char** argv) {
   ObsStepInfo info{};
   Vec6f raw_action{};
   Vec6f a_clipped{0, 0, 0, 0, 0, 0};
+  Vec6f noise_state{0, 0, 0, 0, 0, 0};
+  explore_alpha = clampf(explore_alpha, 0.0f, 0.98f);
+  const float noise_innov_std =
+      explore_noise_std * std::sqrt(std::max(0.0f, 1.0f - explore_alpha * explore_alpha));
+  std::mt19937 rng(rng_seed);
+  std::normal_distribution<float> norm_dist(0.0f, 1.0f);
 
   std::array<int, 6> valid_counts = {0, 0, 0, 0, 0, 0};
+  std::array<int, 6> glitch_streak = {0, 0, 0, 0, 0, 0};
+  int total_glitches_rejected = 0;
   std::vector<double> dt_hist, read_hist, write_hist;
   dt_hist.reserve(traj_q_des.size());
   read_hist.reserve(traj_q_des.size());
@@ -211,6 +232,8 @@ int main(int argc, char** argv) {
             << " steps=" << traj_q_des.size()
             << " hz=" << loop_hz << " settle_us=" << settle_us
             << " move_time_ms=" << move_time_ms
+            << " action_scale=" << action_scale
+            << " explore_noise=" << explore_noise_std
             << " write_enabled=" << (write_enabled ? "TRUE" : "FALSE") << "\n";
 
   for (size_t step = 0; step < traj_q_des.size() && !g_stop_requested.load(); ++step) {
@@ -232,8 +255,17 @@ int main(int argc, char** argv) {
     }
     for (int j = 0; j < expected_axes; ++j) {
       if (rf.valid[j]) {
-        last_valid_deg[j] = rf.angles_deg[j];
-        valid_counts[j]++;
+        // Single-frame outlier/EMI spike rejection: a physical DOFBOT servo cannot jump >18 deg in 20 ms
+        float step_jump = std::fabs(rf.angles_deg[j] - last_valid_deg[j]);
+        if (!mock_mode && step > 0 && step_jump > 18.0f && glitch_streak[j] < 2) {
+          glitch_streak[j]++;
+          total_glitches_rejected++;
+          rf.valid[j] = false;
+        } else {
+          glitch_streak[j] = 0;
+          last_valid_deg[j] = rf.angles_deg[j];
+          valid_counts[j]++;
+        }
       }
     }
     if (arm5_mode) {
@@ -248,15 +280,31 @@ int main(int argc, char** argv) {
 
     if (mode == "ppo" || mode == "dry_run") {
       policy.infer(obs, raw_action);
+      for (int j = 0; j < 6; ++j) {
+        a_clipped[j] = clampf(raw_action[j] * action_scale, -1.0f, 1.0f);
+      }
+    } else {
+      a_clipped.fill(0.0f);
+    }
+
+    // Optional AR(1) low-frequency smooth exploration noise on arm joints S1..S5
+    // (ramps in smoothly over the first 5 steps; still strictly filtered by SafetyGuard)
+    if (explore_noise_std > 0.0f) {
+      const float ramp = std::min(1.0f, static_cast<float>(step) / 5.0f);
+      for (int j = 0; j < kNumArmJoints; ++j) {
+        noise_state[j] = explore_alpha * noise_state[j] + noise_innov_std * norm_dist(rng);
+        a_clipped[j] = clampf(a_clipped[j] + ramp * noise_state[j], -1.0f, 1.0f);
+      }
+    }
+
+    if (mode == "ppo" || mode == "dry_run" || explore_noise_std > 0.0f) {
       Vec6f q_cmd_rad{};
       for (int j = 0; j < 6; ++j) {
-        a_clipped[j] = clampf(raw_action[j], -1.0f, 1.0f);
         q_cmd_rad[j] = clampf(info.q_des_rad[j] + kDeltaScaleRad * a_clipped[j], kQLow[j], kQHigh[j]);
       }
       obs_builder.push_action(a_clipped);
       candidate_cmd_deg = unified_rad_to_deg(q_cmd_rad);
     } else {
-      a_clipped.fill(0.0f);
       obs_builder.push_action(a_clipped);
     }
     float t_infer_ms = static_cast<float>((monotonic_sec() - t_inf0) * 1000.0);
@@ -323,6 +371,9 @@ int main(int argc, char** argv) {
     std::cout << " S" << (j + 1) << "=" << pct << "%";
   }
   if (arm5_mode) std::cout << " S6=modeled";
+  if (total_glitches_rejected > 0) {
+    std::cout << " | glitches_rejected=" << total_glitches_rejected;
+  }
   std::cout << "\n";
   return 0;
 }

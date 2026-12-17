@@ -4,8 +4,8 @@ Interactive MuJoCo Multi-Trajectory Comparison Viewer for DOFBOT.
 
 Overlays up to 4 DOFBOT arms and their 3D end-effector trails in MuJoCo:
   [Key 1 / Geom Group 1]  Ref (q_des)            — Translucent Green
-  [Key 2 / Geom Group 2]  Sim PPO (50ms)         — Translucent Purple
-  [Key 3 / Geom Group 3]  Real Open-Loop         — Orange
+  [Key 2 / Geom Group 2]  Sim PPO (50ms delay)   — Translucent Purple
+  [Key 3 / Geom Group 3]  Sim PPO (0ms delay)    — Orange
   [Key 4 / Geom Group 4]  Real PPO Closed-Loop   — Bright Blue
 
 Supports loading all 23 validation trajectories at once (default) and switching
@@ -38,9 +38,13 @@ MUJOCO_DIR = Path(__file__).resolve().parent
 DOFBOT_XML = MUJOCO_DIR / "dofbot.xml"
 
 DEFAULT_REAL_DIR = "runtime_data/real_logs/val23_real_rep3/averaged"
-DEFAULT_SIM_DIR = (
+DEFAULT_SIM50_DIR = (
     "rl/logs/rsl_rl/dofbot_track/2026-12-16_21-58-37_ppo_sim2real_v2/"
     "eval/model_1999_val_delay50ms/trajectories"
+)
+DEFAULT_SIM0_DIR = (
+    "rl/logs/rsl_rl/dofbot_track/2026-12-16_21-58-37_ppo_sim2real_v2/"
+    "eval/model_1999_val_delay0ms/trajectories"
 )
 
 
@@ -100,7 +104,6 @@ def _build_multi_robot_xml(track_specs: list[dict], side_by_side: bool = False) 
         "texuniform": "true", "texrepeat": "5 5", "reflectance": "0.08",
     })
 
-    # Copy meshes with resolved absolute paths
     for mesh in src_asset.findall("mesh"):
         m_copy = copy.deepcopy(mesh)
         rel_file = m_copy.attrib["file"]
@@ -108,7 +111,6 @@ def _build_multi_robot_xml(track_specs: list[dict], side_by_side: bool = False) 
         m_copy.attrib["file"] = str(resolved)
         asset.append(m_copy)
 
-    # Create one distinct material per trajectory track
     for tr in track_specs:
         rgba_str = " ".join(f"{c:.3f}" for c in tr["rgba"])
         ET.SubElement(asset, "material", {
@@ -138,7 +140,6 @@ def _build_multi_robot_xml(track_specs: list[dict], side_by_side: bool = False) 
             x_off = (idx - 0.5 * (n - 1)) * 0.34
             body_copy.attrib["pos"] = f"{x_off:.4f} 0 0.0005"
 
-        # Strip collision geoms & rename all bodies/joints/geoms/sites cleanly
         for parent in body_copy.iter():
             to_remove = []
             for child in list(parent):
@@ -176,74 +177,66 @@ def _build_multi_robot_xml(track_specs: list[dict], side_by_side: bool = False) 
 
 
 def _discover_episodes(args: argparse.Namespace) -> list[dict]:
-    """Discover either a single trajectory pair or a full batch of trajectories."""
+    """Discover either a single trajectory tuple or a full batch of 23 trajectories."""
     episodes: list[dict] = []
 
-    # Explicit single-file mode (or explicit directory via --open-loop / --ppo)
-    if args.open_loop or args.ppo:
-        if not (args.open_loop and args.ppo):
-            raise ValueError("Please provide both --open-loop and --ppo when specifying explicit paths.")
-        ol_path = Path(args.open_loop)
+    if args.ppo:
         ppo_path = Path(args.ppo)
-        sim_path = Path(args.sim) if args.sim else None
+        sim50_path = Path(args.sim) if args.sim else None
+        sim0_path = Path(args.sim0) if args.sim0 else None
 
-        if ol_path.is_dir() and ppo_path.is_dir():
-            ol_files = sorted(ol_path.glob("*.npz"))
-            for ol_f in ol_files:
-                ppo_f = ppo_path / ol_f.name
-                if not ppo_f.is_file():
-                    continue
-                sim_f = (sim_path / ol_f.name) if (sim_path and sim_path.is_dir()) else None
-                if sim_f is not None and not sim_f.is_file():
-                    sim_f = None
+        if ppo_path.is_dir():
+            for ppo_f in sorted(ppo_path.glob("*.npz")):
+                sim50_f = (sim50_path / ppo_f.name) if (sim50_path and sim50_path.is_dir()) else None
+                sim0_f = (sim0_path / ppo_f.name) if (sim0_path and sim0_path.is_dir()) else None
+                if sim50_f is not None and not sim50_f.is_file():
+                    sim50_f = None
+                if sim0_f is not None and not sim0_f.is_file():
+                    sim0_f = None
                 episodes.append({
-                    "name": ol_f.stem,
-                    "open_loop": ol_f,
+                    "name": ppo_f.stem,
                     "ppo": ppo_f,
-                    "sim": sim_f,
+                    "sim50": sim50_f,
+                    "sim0": sim0_f,
                 })
         else:
-            if not ol_path.is_file():
-                raise FileNotFoundError(f"Open-loop npz not found: {ol_path}")
             if not ppo_path.is_file():
-                raise FileNotFoundError(f"PPO npz not found: {ppo_path}")
-            sim_f = sim_path if (sim_path and sim_path.is_file()) else None
+                raise FileNotFoundError(f"Real PPO npz not found: {ppo_path}")
+            sim50_f = sim50_path if (sim50_path and sim50_path.is_file()) else None
+            sim0_f = sim0_path if (sim0_path and sim0_path.is_file()) else None
             episodes.append({
-                "name": ol_path.stem,
-                "open_loop": ol_path,
+                "name": ppo_path.stem,
                 "ppo": ppo_path,
-                "sim": sim_f,
+                "sim50": sim50_f,
+                "sim0": sim0_f,
             })
         return episodes
 
-    # Default batch directory mode: <real_dir>/{open_loop,ppo}/*.npz + <sim_dir>/*.npz
+    # Default batch directory mode: <real_dir>/ppo/*.npz + <sim_dir>/*.npz + <sim0_dir>/*.npz
     real_dir = Path(args.real_dir)
-    ol_dir = real_dir / "open_loop"
-    ppo_dir = real_dir / "ppo"
-    sim_dir = Path(args.sim_dir) if args.sim_dir else None
+    ppo_dir = real_dir / "ppo" if (real_dir / "ppo").is_dir() else real_dir
+    sim50_dir = Path(args.sim_dir) if args.sim_dir else None
+    sim0_dir = Path(args.sim0_dir) if args.sim0_dir else None
 
-    if not ol_dir.is_dir() or not ppo_dir.is_dir():
-        raise FileNotFoundError(
-            f"Expected open_loop/ and ppo/ subdirectories under {real_dir}. "
-            f"Use --real-dir or --open-loop/--ppo."
-        )
+    if not ppo_dir.is_dir():
+        raise FileNotFoundError(f"Real PPO directory not found: {ppo_dir}")
 
-    for ol_f in sorted(ol_dir.glob("*.npz")):
-        ppo_f = ppo_dir / ol_f.name
-        if not ppo_f.is_file():
-            continue
-        sim_f = (sim_dir / ol_f.name) if (sim_dir and sim_dir.is_dir()) else None
-        if sim_f is not None and not sim_f.is_file():
-            sim_f = None
+    for ppo_f in sorted(ppo_dir.glob("*.npz")):
+        sim50_f = (sim50_dir / ppo_f.name) if (sim50_dir and sim50_dir.is_dir()) else None
+        sim0_f = (sim0_dir / ppo_f.name) if (sim0_dir and sim0_dir.is_dir()) else None
+        if sim50_f is not None and not sim50_f.is_file():
+            sim50_f = None
+        if sim0_f is not None and not sim0_f.is_file():
+            sim0_f = None
         episodes.append({
-            "name": ol_f.stem,
-            "open_loop": ol_f,
+            "name": ppo_f.stem,
             "ppo": ppo_f,
-            "sim": sim_f,
+            "sim50": sim50_f,
+            "sim0": sim0_f,
         })
 
     if not episodes:
-        raise RuntimeError(f"No matching .npz trajectory pairs found under {real_dir}")
+        raise RuntimeError(f"No .npz trajectories found under {ppo_dir}")
     return episodes
 
 
@@ -252,27 +245,30 @@ def _load_episode_data(
     track_specs: list[dict],
     model: mujoco.MjModel,
     data: mujoco.MjData,
-    has_sim_robot: bool,
+    has_sim50_robot: bool,
+    has_sim0_robot: bool,
 ) -> dict:
     """Load one episode's .npz arrays and precompute MuJoCo qpos + 3D EE trails."""
-    ol = np.load(ep_meta["open_loop"])
     ppo = np.load(ep_meta["ppo"])
-    sim = np.load(ep_meta["sim"]) if (has_sim_robot and ep_meta["sim"] is not None) else None
+    sim50 = np.load(ep_meta["sim50"]) if (has_sim50_robot and ep_meta["sim50"] is not None) else None
+    sim0 = np.load(ep_meta["sim0"]) if (has_sim0_robot and ep_meta["sim0"] is not None) else None
 
-    T = min(len(ol["t"]), len(ppo["t"]))
-    if sim is not None:
-        T = min(T, len(sim["t"]))
-    times = np.asarray(ol["t"][:T], dtype=np.float64)
+    T = len(ppo["t"])
+    if sim50 is not None:
+        T = min(T, len(sim50["t"]))
+    if sim0 is not None:
+        T = min(T, len(sim0["t"]))
+    times = np.asarray(ppo["t"][:T], dtype=np.float64)
 
-    q_ref = np.asarray(ol["q_des_deg"][:T], dtype=np.float64)
-    q_ol = np.asarray(ol["q_actual_deg"][:T], dtype=np.float64)
+    q_ref = np.asarray(ppo["q_des_deg"][:T], dtype=np.float64)
     q_ppo = np.asarray(ppo["q_actual_deg"][:T], dtype=np.float64)
-    q_sim = np.asarray(sim["q_actual_deg"][:T], dtype=np.float64) if sim is not None else q_ref.copy()
+    q_sim50 = np.asarray(sim50["q_actual_deg"][:T], dtype=np.float64) if sim50 is not None else q_ref.copy()
+    q_sim0 = np.asarray(sim0["q_actual_deg"][:T], dtype=np.float64) if sim0 is not None else q_ref.copy()
 
     q_map = {
         "ref": q_ref,
-        "sim": q_sim,
-        "ol": q_ol,
+        "sim50": q_sim50,
+        "sim0": q_sim0,
         "ppo": q_ppo,
     }
 
@@ -294,31 +290,24 @@ def _load_episode_data(
             key = tr["key"]
             ee_pts[key][k] = data.site_xpos[tr["ee_site_id"]].copy()
 
-    # Compute summary metrics (5-DOF arm MAE in deg, EE 3D Euclidean error in mm)
     metrics: dict[str, dict[str, float]] = {}
-    for key in ("ol", "ppo", "sim"):
-        if key == "sim" and sim is None:
+    for key, npz_obj in (("sim50", sim50), ("sim0", sim0), ("ppo", ppo)):
+        if npz_obj is None:
             continue
         q_err = np.abs(q_map[key][:, :5] - q_ref[:, :5])
         arm_mae = float(np.mean(q_err))
-        if key in ee_pts and "ref" in ee_pts:
-            # Remove side-by-side offset if present by comparing relative to initial base offset
-            ee_err_mm = np.linalg.norm(ee_pts[key] - ee_pts["ref"], axis=1) * 1000.0
-            ee_mean_mm = float(np.mean(ee_err_mm))
+        if "ee_err_mm" in npz_obj:
+            ee_mean_mm = float(np.mean(npz_obj["ee_err_mm"][:T]))
+        elif "ee_pos_err_mm" in npz_obj:
+            ee_mean_mm = float(np.mean(npz_obj["ee_pos_err_mm"][:T]))
+        elif key in ee_pts and "ref" in ee_pts:
+            ee_mean_mm = float(np.mean(np.linalg.norm(ee_pts[key] - ee_pts["ref"], axis=1) * 1000.0))
         else:
             ee_mean_mm = 0.0
         metrics[key] = {
             "arm_mae_deg": arm_mae,
             "ee_mm": ee_mean_mm,
         }
-
-    # Prefer exact logged ee_pos_err_mm if present in npz (accurate even in --side-by-side mode)
-    if "ee_pos_err_mm" in ol:
-        metrics["ol"]["ee_mm"] = float(np.mean(ol["ee_pos_err_mm"][:T]))
-    if "ee_pos_err_mm" in ppo:
-        metrics["ppo"]["ee_mm"] = float(np.mean(ppo["ee_pos_err_mm"][:T]))
-    if sim is not None and "ee_pos_err_mm" in sim:
-        metrics["sim"]["ee_mm"] = float(np.mean(sim["ee_pos_err_mm"][:T]))
 
     return {
         "name": ep_meta["name"],
@@ -327,7 +316,8 @@ def _load_episode_data(
         "qpos_seqs": qpos_seqs,
         "ee_pts": ee_pts,
         "metrics": metrics,
-        "has_sim": sim is not None,
+        "has_sim50": sim50 is not None,
+        "has_sim0": sim0 is not None,
     }
 
 
@@ -344,7 +334,9 @@ def _draw_trails(
         return
 
     for tr in track_specs:
-        if tr["key"] == "sim" and not ep_data["has_sim"]:
+        if tr["key"] == "sim50" and not ep_data["has_sim50"]:
+            continue
+        if tr["key"] == "sim0" and not ep_data["has_sim0"]:
             continue
         if not viewer.opt.geomgroup[tr["group"]]:
             continue
@@ -376,7 +368,6 @@ def _draw_trails(
                 mujoco.mjv_connector(g, mujoco.mjtGeom.mjGEOM_CAPSULE, 0.0022, p0, p1)
                 scn.ngeom += 1
 
-        # Highlight current EE sphere
         if scn.ngeom < scn.maxgeom:
             g = scn.geoms[scn.ngeom]
             mujoco.mjv_initGeom(
@@ -390,8 +381,7 @@ def _draw_trails(
             scn.ngeom += 1
 
 
-def _update_hud(
-    viewer: mujoco.viewer.Handle,
+def _build_hud_texts(
     ep_idx: int,
     n_eps: int,
     ep_data: dict,
@@ -400,11 +390,9 @@ def _update_hud(
     paused: bool,
     show_trails: bool,
     track_specs: list[dict],
-) -> None:
-    """Render ASCII telemetry overlay inside the MuJoCo 3D viewport."""
-    if not hasattr(viewer, "set_texts"):
-        return
-
+    vis_flags: tuple[bool, ...],
+) -> list[tuple[int, int, str, str]]:
+    """Build ASCII telemetry overlay payload for viewer.set_texts()."""
     T = ep_data["T"]
     t_sec = ep_data["times"][step_idx]
     t_end = ep_data["times"][-1]
@@ -414,24 +402,26 @@ def _update_hud(
     left_lines = [
         f"Trajectory [{ep_idx + 1:02d}/{n_eps:02d}]",
         "Playback",
-        "3: Real Open-Loop",
-        "4: Real PPO",
     ]
     right_lines = [
         ep_data["name"],
         f"step {step_idx + 1:03d}/{T:03d} ({t_sec:.2f}/{t_end:.2f}s) | {play_tag}",
-        f"{m['ol']['arm_mae_deg']:5.2f} deg | {m['ol']['ee_mm']:5.1f} mm",
-        f"{m['ppo']['arm_mae_deg']:5.2f} deg | {m['ppo']['ee_mm']:5.1f} mm",
     ]
-    if ep_data["has_sim"] and "sim" in m:
+    if ep_data["has_sim50"] and "sim50" in m:
         left_lines.append("2: Sim PPO (50ms)")
-        right_lines.append(f"{m['sim']['arm_mae_deg']:5.2f} deg | {m['sim']['ee_mm']:5.1f} mm")
+        right_lines.append(f"{m['sim50']['arm_mae_deg']:5.2f} deg | {m['sim50']['ee_mm']:5.1f} mm")
+    if ep_data["has_sim0"] and "sim0" in m:
+        left_lines.append("3: Sim PPO (0ms)")
+        right_lines.append(f"{m['sim0']['arm_mae_deg']:5.2f} deg | {m['sim0']['ee_mm']:5.1f} mm")
+    left_lines.append("4: Real PPO")
+    right_lines.append(f"{m['ppo']['arm_mae_deg']:5.2f} deg | {m['ppo']['ee_mm']:5.1f} mm")
 
     vis_tags = []
-    for tr in track_specs:
-        if tr["key"] == "sim" and not ep_data["has_sim"]:
+    for tr, on in zip(track_specs, vis_flags):
+        if tr["key"] == "sim50" and not ep_data["has_sim50"]:
             continue
-        on = bool(viewer.opt.geomgroup[tr["group"]])
+        if tr["key"] == "sim0" and not ep_data["has_sim0"]:
+            continue
         vis_tags.append(f"[{tr['group']}:{tr['short']}:{'ON' if on else 'off'}]")
     left_lines.append("Visible Tracks")
     right_lines.append(" ".join(vis_tags) + f" | Trails:{'ON' if show_trails else 'off'}")
@@ -442,55 +432,51 @@ def _update_hud(
         "Space: Pause | Left/Right: Step | -/=: Speed | T: Trails"
     )
 
-    viewer.set_texts([
+    return [
         (
-            mujoco.mjtFontScale.mjFONTSCALE_150,
-            mujoco.mjtGridPos.mjGRID_TOPLEFT,
+            mujoco.mjtFontScale.mjFONTSCALE_150.value,
+            mujoco.mjtGridPos.mjGRID_TOPLEFT.value,
             "\n".join(left_lines),
             "\n".join(right_lines),
         ),
         (
-            mujoco.mjtFontScale.mjFONTSCALE_100,
-            mujoco.mjtGridPos.mjGRID_BOTTOMLEFT,
+            mujoco.mjtFontScale.mjFONTSCALE_100.value,
+            mujoco.mjtGridPos.mjGRID_BOTTOMLEFT.value,
             help_l,
             help_r,
         ),
-    ])
+    ]
 
 
 def _print_episode_banner(ep_idx: int, n_eps: int, ep_data: dict) -> None:
     m = ep_data["metrics"]
-    sim_str = (
-        f" | Sim50: {m['sim']['arm_mae_deg']:.2f}° / {m['sim']['ee_mm']:.1f} mm"
-        if ep_data["has_sim"] and "sim" in m
-        else ""
-    )
-    print(
-        f"[{ep_idx + 1:02d}/{n_eps:02d}] {ep_data['name']} (T={ep_data['T']}) | "
-        f"OL: {m['ol']['arm_mae_deg']:.2f}° / {m['ol']['ee_mm']:.1f} mm | "
-        f"PPO: {m['ppo']['arm_mae_deg']:.2f}° / {m['ppo']['ee_mm']:.1f} mm{sim_str}",
-        flush=True,
-    )
+    parts = [f"[{ep_idx + 1:02d}/{n_eps:02d}] {ep_data['name']} (T={ep_data['T']})"]
+    if ep_data["has_sim0"] and "sim0" in m:
+        parts.append(f"Sim0: {m['sim0']['arm_mae_deg']:.2f}° / {m['sim0']['ee_mm']:.1f} mm")
+    if ep_data["has_sim50"] and "sim50" in m:
+        parts.append(f"Sim50: {m['sim50']['arm_mae_deg']:.2f}° / {m['sim50']['ee_mm']:.1f} mm")
+    parts.append(f"Real PPO: {m['ppo']['arm_mae_deg']:.2f}° / {m['ppo']['ee_mm']:.1f} mm")
+    print(" | ".join(parts), flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="MuJoCo 4-Trajectory Comparison Viewer (Toggleable + PgUp/PgDn Switching)"
+        description="MuJoCo 4-Trajectory Comparison Viewer (Ref vs Sim50ms vs Sim0ms vs Real PPO)"
     )
     parser.add_argument(
         "--real-dir",
         default=DEFAULT_REAL_DIR,
-        help="Directory containing open_loop/*.npz and ppo/*.npz (default: 23-val averaged logs)",
+        help="Directory containing ppo/*.npz (default: 23-val averaged logs)",
     )
     parser.add_argument(
         "--sim-dir",
-        default=DEFAULT_SIM_DIR,
-        help="Optional directory of Sim PPO .npz trajectories (pass '' to disable 4th robot)",
+        default=DEFAULT_SIM50_DIR,
+        help="Directory of 50ms-delay Sim PPO .npz trajectories (pass '' to disable)",
     )
     parser.add_argument(
-        "--open-loop",
-        default=None,
-        help="Optional explicit Real Open-Loop .npz file (or directory) to override --real-dir",
+        "--sim0-dir",
+        default=DEFAULT_SIM0_DIR,
+        help="Directory of 0ms-delay Sim PPO .npz trajectories (pass '' to disable)",
     )
     parser.add_argument(
         "--ppo",
@@ -500,7 +486,12 @@ def main() -> None:
     parser.add_argument(
         "--sim",
         default=None,
-        help="Optional explicit Sim PPO .npz file (or directory) when using --open-loop/--ppo",
+        help="Optional explicit 50ms Sim PPO .npz file (or directory) when using --ppo",
+    )
+    parser.add_argument(
+        "--sim0",
+        default=None,
+        help="Optional explicit 0ms Sim PPO .npz file (or directory) when using --ppo",
     )
     parser.add_argument(
         "--start-idx",
@@ -522,13 +513,14 @@ def main() -> None:
 
     episodes = _discover_episodes(args)
     n_eps = len(episodes)
-    has_sim_robot = any(ep["sim"] is not None for ep in episodes)
+    has_sim50_robot = any(ep["sim50"] is not None for ep in episodes)
+    has_sim0_robot = any(ep["sim0"] is not None for ep in episodes)
 
     # Fixed key/group mapping:
-    #   1 = Ref (目标轨迹)
-    #   2 = Sim (仿真轨迹)
-    #   3 = Open-Loop (真机开环)
-    #   4 = PPO (真机闭环)
+    #   1 = Ref (参考目标轨迹)
+    #   2 = Sim PPO 50ms (50ms 延迟仿真)
+    #   3 = Sim PPO 0ms  (0ms 零延迟仿真)
+    #   4 = Real PPO     (真机闭环)
     track_specs = [
         {
             "key": "ref",
@@ -539,37 +531,37 @@ def main() -> None:
             "default_on": True,
         },
     ]
-    if has_sim_robot:
+    if has_sim50_robot:
         track_specs.append({
-            "key": "sim",
-            "short": "Sim",
-            "label": "2: Sim 50ms 仿真轨迹 (紫)",
+            "key": "sim50",
+            "short": "Sim50",
+            "label": "2: Sim PPO 50ms 仿真轨迹 (紫)",
             "group": 2,
             "rgba": [0.76, 0.40, 1.00, 0.58],
             "default_on": True,
         })
-    track_specs.extend([
-        {
-            "key": "ol",
-            "short": "OL",
-            "label": "3: Real Open-Loop 真机开环 (橙)",
+    if has_sim0_robot:
+        track_specs.append({
+            "key": "sim0",
+            "short": "Sim0",
+            "label": "3: Sim PPO 0ms 零延迟仿真 (橙)",
             "group": 3,
             "rgba": [1.00, 0.55, 0.14, 0.78],
             "default_on": True,
-        },
-        {
-            "key": "ppo",
-            "short": "PPO",
-            "label": "4: Real PPO 真机闭环 (蓝)",
-            "group": 4,
-            "rgba": [0.24, 0.62, 1.00, 0.88],
-            "default_on": True,
-        },
-    ])
+        })
+    track_specs.append({
+        "key": "ppo",
+        "short": "RealPPO",
+        "label": "4: Real PPO 真机闭环 (蓝)",
+        "group": 4,
+        "rgba": [0.24, 0.62, 1.00, 0.88],
+        "default_on": True,
+    })
 
     xml_str = _build_multi_robot_xml(track_specs, side_by_side=args.side_by_side)
     model = mujoco.MjModel.from_xml_string(xml_str)
     data = mujoco.MjData(model)
+    precomp_data = mujoco.MjData(model)
 
     for tr in track_specs:
         prefix = tr["key"] + "_"
@@ -588,7 +580,9 @@ def main() -> None:
 
     def get_episode(idx: int) -> dict:
         if idx not in ep_cache:
-            ep_cache[idx] = _load_episode_data(episodes[idx], track_specs, model, data, has_sim_robot)
+            ep_cache[idx] = _load_episode_data(
+                episodes[idx], track_specs, model, precomp_data, has_sim50_robot, has_sim0_robot
+            )
         return ep_cache[idx]
 
     if args.headless_test:
@@ -612,17 +606,17 @@ def main() -> None:
         "cur_T": cur_ep["T"],
     }
 
-    print("=" * 78)
+    print("=" * 80)
     print(f" DOFBOT MuJoCo 多轨迹对比查看器 (共加载 {n_eps} 条轨迹 | 支持 PgUp/PgDn 切换)")
-    print("=" * 78)
+    print("=" * 80)
     for tr in track_specs:
         init_tag = "ON" if tr["default_on"] else "OFF (按数字键开启)"
         print(f"  [按键 {tr['group']}]  {tr['label']:36s} -> 初始 {init_tag}")
-    print("-" * 78)
+    print("-" * 80)
     print("  切换轨迹: [PgUp / B / ,] 上一条轨迹   | [PgDn / N / .] 下一条轨迹")
     print("  播放控制: [1/2/3/4] 独立开关对应轨迹  | [Space] 暂停/继续 | [Enter/Backspace] 重播")
     print("            [Left/Right] 单步微调       | [- / =] 调速      | [T] 开关末端轨迹线")
-    print("=" * 78)
+    print("=" * 80)
     _print_episode_banner(cur_idx, n_eps, cur_ep)
 
     def on_key(keycode: int) -> None:
@@ -661,9 +655,9 @@ def main() -> None:
 
         last_advance = time.perf_counter()
         dt_base = 0.02
+        last_hud_key = None
 
         while viewer.is_running():
-            # Handle queued trajectory switches cleanly on the main loop thread
             with state_lock:
                 delta = state["pending_traj_delta"]
                 state["pending_traj_delta"] = 0
@@ -694,7 +688,14 @@ def main() -> None:
                         data.qpos[adr] = cur_ep["qpos_seqs"][key][k, i]
                 mujoco.mj_forward(model, data)
                 _draw_trails(viewer, track_specs, cur_ep, k, show_trails)
-                _update_hud(viewer, cur_idx, n_eps, cur_ep, k, speed, paused, show_trails, track_specs)
+                vis_flags = tuple(bool(viewer.opt.geomgroup[tr["group"]]) for tr in track_specs)
+
+            hud_key = (cur_idx, k, paused, speed, show_trails, vis_flags)
+            if hud_key != last_hud_key and hasattr(viewer, "set_texts") and viewer.is_running():
+                viewer.set_texts(
+                    _build_hud_texts(cur_idx, n_eps, cur_ep, k, speed, paused, show_trails, track_specs, vis_flags)
+                )
+                last_hud_key = hud_key
 
             viewer.sync()
             time.sleep(0.008)

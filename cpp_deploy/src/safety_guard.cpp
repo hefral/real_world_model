@@ -61,17 +61,17 @@ GuardResult SafetyGuard::filter_command(const Vec6f& candidate_cmd_deg) {
     res.safe_cmd_deg[i] = c;
   }
 
-  // 2. Single-step jump protection (rl/DEPLOY.md §5)
+  // 2. Single-step slew-rate protection (per-joint clamp, never deadlock-latches!)
   if (has_prev_cmd_ && cfg_.max_step_jump_deg > 0.0f) {
     for (int i = 0; i < kNumJoints; ++i) {
       float diff = res.safe_cmd_deg[i] - prev_cmd_deg_[i];
       if (std::fabs(diff) > cfg_.max_step_jump_deg) {
         res.jump_limited = true;
-        res.safe_cmd_deg = prev_cmd_deg_;
-        res.reason = "Single-step jump > " + std::to_string(cfg_.max_step_jump_deg) +
+        float clamped_diff = (diff > 0.0f) ? cfg_.max_step_jump_deg : -cfg_.max_step_jump_deg;
+        res.safe_cmd_deg[i] = prev_cmd_deg_[i] + clamped_diff;
+        res.reason = "Single-step slew-clamped > " + std::to_string(cfg_.max_step_jump_deg) +
                      " deg on joint S" + std::to_string(i + 1) + " (delta=" +
-                     std::to_string(diff) + " deg); holding previous command";
-        return res;
+                     std::to_string(diff) + " deg)";
       }
     }
   }

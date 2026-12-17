@@ -242,14 +242,15 @@ ReadFrame I2cArmDriver::read_arm5() {
   // CRITICAL STM32 FIRMWARE WORKAROUND (verified via diag_s5 F1..F5):
   // On Yahboom DOFBOT STM32 v0.20, whichever arm servo (S1..S5) completes the LAST
   // 0x30+id read before write_all_servos (0x1E/0x1D) has its next write silently dropped.
-  // A 300 us dummy read transaction on 0x36 (S6) flushes the STM32 read state in ~0.4 ms
-  // with 100.0% S1..S5 validity and >6.5 ms headroom at 50.00 Hz, unlocking ALL 5 arm joints!
+  // Must wait full read_settle_us_ on 0x36 (never a short 300 us wait, or S6's late UART
+  // reply bleeds into S1 on the next cycle!). This reads S6 cleanly too in ~13.8 ms @ 200 kHz.
   if (!mock_mode_ && fd_ >= 0) {
-    const uint8_t reg6 = static_cast<uint8_t>(kRegServoReadBase + 6);
-    if (smbus_write_byte_data(reg6, 0x00)) {
-      sleep_us_monotonic(300);
-      uint16_t dummy_word = 0;
-      smbus_read_word_data(reg6, dummy_word);
+    float s6_deg = 0.0f;
+    int32_t s6_raw = -1;
+    if (read_servo(6, s6_deg, s6_raw)) {
+      f.angles_deg[5] = s6_deg;
+      f.raw_pos[5] = s6_raw;
+      f.valid[5] = true;
     }
   }
   f.read_ms = (monotonic_sec() - t0) * 1000.0;

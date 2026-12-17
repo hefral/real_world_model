@@ -1,0 +1,2008 @@
+[
+  {
+    "train_idx": 0,
+    "dataset_id": 5,
+    "category": "single_step",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1"
+    ],
+    "is_sysid": false,
+    "stem": "tr_00_id005_single_step",
+    "csv": "tr_00_id005_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      74.65,
+      70.65,
+      134.3,
+      54.2,
+      38.74,
+      104.75
+    ]
+  },
+  {
+    "train_idx": 1,
+    "dataset_id": 6,
+    "category": "single_sine",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1"
+    ],
+    "is_sysid": false,
+    "stem": "tr_01_id006_single_sine",
+    "csv": "tr_01_id006_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      99.25,
+      78.43,
+      40.4,
+      55.85,
+      24.89,
+      94.36
+    ]
+  },
+  {
+    "train_idx": 2,
+    "dataset_id": 9,
+    "category": "single_sine",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1"
+    ],
+    "is_sysid": false,
+    "stem": "tr_02_id009_single_sine",
+    "csv": "tr_02_id009_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      109.77,
+      87.96,
+      146.69,
+      110.01,
+      189.28,
+      52.43
+    ]
+  },
+  {
+    "train_idx": 3,
+    "dataset_id": 15,
+    "category": "single_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1"
+    ],
+    "is_sysid": false,
+    "stem": "tr_03_id015_single_smooth",
+    "csv": "tr_03_id015_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      152.39,
+      86.09,
+      101.85,
+      145.54,
+      95.82,
+      60.77
+    ]
+  },
+  {
+    "train_idx": 4,
+    "dataset_id": 17,
+    "category": "single_step",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_04_id017_single_step",
+    "csv": "tr_04_id017_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      95.39,
+      100.47,
+      64.01,
+      38.49,
+      143.88,
+      109.16
+    ]
+  },
+  {
+    "train_idx": 5,
+    "dataset_id": 18,
+    "category": "single_step",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_05_id018_single_step",
+    "csv": "tr_05_id018_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      148.05,
+      80.98,
+      110.92,
+      49.82,
+      219.58,
+      120.01
+    ]
+  },
+  {
+    "train_idx": 6,
+    "dataset_id": 21,
+    "category": "single_step",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_06_id021_single_step",
+    "csv": "tr_06_id021_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      107.39,
+      93.64,
+      51.65,
+      61.73,
+      54.31,
+      57.15
+    ]
+  },
+  {
+    "train_idx": 7,
+    "dataset_id": 24,
+    "category": "single_sine",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_07_id024_single_sine",
+    "csv": "tr_07_id024_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      152.67,
+      107.02,
+      38.45,
+      71.94,
+      185.11,
+      78.55
+    ]
+  },
+  {
+    "train_idx": 8,
+    "dataset_id": 25,
+    "category": "single_sine",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_08_id025_single_sine",
+    "csv": "tr_08_id025_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      80.76,
+      87.17,
+      32.97,
+      146.54,
+      79.18,
+      130.87
+    ]
+  },
+  {
+    "train_idx": 9,
+    "dataset_id": 27,
+    "category": "single_sine",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_09_id027_single_sine",
+    "csv": "tr_09_id027_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      163.26,
+      106.18,
+      108.33,
+      67.37,
+      216.69,
+      102.48
+    ]
+  },
+  {
+    "train_idx": 10,
+    "dataset_id": 30,
+    "category": "single_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_10_id030_single_smooth",
+    "csv": "tr_10_id030_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      20.61,
+      68.3,
+      74.87,
+      98.95,
+      200.24,
+      80.27
+    ]
+  },
+  {
+    "train_idx": 11,
+    "dataset_id": 31,
+    "category": "single_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_11_id031_single_smooth",
+    "csv": "tr_11_id031_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      51.3,
+      102.45,
+      65.86,
+      62.25,
+      142.11,
+      98.4
+    ]
+  },
+  {
+    "train_idx": 12,
+    "dataset_id": 33,
+    "category": "single_step",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_12_id033_single_step",
+    "csv": "tr_12_id033_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      150.17,
+      94.25,
+      49.9,
+      55.94,
+      157.38,
+      69.02
+    ]
+  },
+  {
+    "train_idx": 13,
+    "dataset_id": 37,
+    "category": "single_sine",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_13_id037_single_sine",
+    "csv": "tr_13_id037_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      149.6,
+      76.48,
+      106.76,
+      89.38,
+      46.81,
+      114.41
+    ]
+  },
+  {
+    "train_idx": 14,
+    "dataset_id": 41,
+    "category": "single_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_14_id041_single_smooth",
+    "csv": "tr_14_id041_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      134.57,
+      98.8,
+      130.89,
+      43.92,
+      78.16,
+      98.01
+    ]
+  },
+  {
+    "train_idx": 15,
+    "dataset_id": 42,
+    "category": "single_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_15_id042_single_smooth",
+    "csv": "tr_15_id042_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      74.02,
+      83.56,
+      133.48,
+      63.68,
+      205.59,
+      96.91
+    ]
+  },
+  {
+    "train_idx": 16,
+    "dataset_id": 43,
+    "category": "single_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_16_id043_single_smooth",
+    "csv": "tr_16_id043_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      32.67,
+      95.49,
+      115.33,
+      39.45,
+      144.56,
+      60.52
+    ]
+  },
+  {
+    "train_idx": 17,
+    "dataset_id": 44,
+    "category": "single_step",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint4"
+    ],
+    "is_sysid": false,
+    "stem": "tr_17_id044_single_step",
+    "csv": "tr_17_id044_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      24.45,
+      97.72,
+      111.08,
+      100.1,
+      96.57,
+      71.59
+    ]
+  },
+  {
+    "train_idx": 18,
+    "dataset_id": 46,
+    "category": "single_step",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint4"
+    ],
+    "is_sysid": false,
+    "stem": "tr_18_id046_single_step",
+    "csv": "tr_18_id046_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      103.73,
+      69.13,
+      94.92,
+      69.43,
+      79.71,
+      83.11
+    ]
+  },
+  {
+    "train_idx": 19,
+    "dataset_id": 49,
+    "category": "single_sine",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint4"
+    ],
+    "is_sysid": false,
+    "stem": "tr_19_id049_single_sine",
+    "csv": "tr_19_id049_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      25.12,
+      68.85,
+      59.07,
+      56.42,
+      166.89,
+      79.01
+    ]
+  },
+  {
+    "train_idx": 20,
+    "dataset_id": 54,
+    "category": "single_step",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_20_id054_single_step",
+    "csv": "tr_20_id054_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      57.31,
+      75.44,
+      64.13,
+      125.74,
+      177.99,
+      71.75
+    ]
+  },
+  {
+    "train_idx": 21,
+    "dataset_id": 56,
+    "category": "single_step",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_21_id056_single_step",
+    "csv": "tr_21_id056_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      88.74,
+      88.88,
+      143.43,
+      119.37,
+      123.75,
+      91.94
+    ]
+  },
+  {
+    "train_idx": 22,
+    "dataset_id": 59,
+    "category": "single_sine",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_22_id059_single_sine",
+    "csv": "tr_22_id059_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      130.8,
+      80.78,
+      36.47,
+      46.01,
+      133.93,
+      105.97
+    ]
+  },
+  {
+    "train_idx": 23,
+    "dataset_id": 61,
+    "category": "single_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_23_id061_single_smooth",
+    "csv": "tr_23_id061_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      39.82,
+      90.62,
+      81.33,
+      33.86,
+      210.06,
+      94.21
+    ]
+  },
+  {
+    "train_idx": 24,
+    "dataset_id": 62,
+    "category": "single_step",
+    "speed_tier": "fast",
+    "active_joints": [
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_24_id062_single_step",
+    "csv": "tr_24_id062_single_step.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      98.47,
+      64.45,
+      111.23,
+      95.61,
+      216.07,
+      95.67
+    ]
+  },
+  {
+    "train_idx": 25,
+    "dataset_id": 64,
+    "category": "single_sine",
+    "speed_tier": "slow",
+    "active_joints": [
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_25_id064_single_sine",
+    "csv": "tr_25_id064_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      60.39,
+      73.7,
+      143.49,
+      83.03,
+      113.47,
+      94.39
+    ]
+  },
+  {
+    "train_idx": 26,
+    "dataset_id": 65,
+    "category": "single_sine",
+    "speed_tier": "medium",
+    "active_joints": [
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_26_id065_single_sine",
+    "csv": "tr_26_id065_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      89.76,
+      97.59,
+      32.99,
+      130.79,
+      147.07,
+      74.65
+    ]
+  },
+  {
+    "train_idx": 27,
+    "dataset_id": 66,
+    "category": "single_sine",
+    "speed_tier": "fast",
+    "active_joints": [
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_27_id066_single_sine",
+    "csv": "tr_27_id066_single_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      142.77,
+      82.61,
+      98.08,
+      32.78,
+      154.26,
+      86.74
+    ]
+  },
+  {
+    "train_idx": 28,
+    "dataset_id": 68,
+    "category": "single_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_28_id068_single_smooth",
+    "csv": "tr_28_id068_single_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.89,
+      84.18,
+      45.15,
+      50.3,
+      194.02,
+      91.46
+    ]
+  },
+  {
+    "train_idx": 29,
+    "dataset_id": 72,
+    "category": "root_coupled_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_29_id072_root_coupled_smooth",
+    "csv": "tr_29_id072_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      115.34,
+      84.76,
+      116.84,
+      132.12,
+      177.67,
+      44.06
+    ]
+  },
+  {
+    "train_idx": 30,
+    "dataset_id": 74,
+    "category": "root_coupled_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4"
+    ],
+    "is_sysid": false,
+    "stem": "tr_30_id074_root_coupled_smooth",
+    "csv": "tr_30_id074_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      73.65,
+      83.8,
+      64.77,
+      111.29,
+      194.7,
+      64.94
+    ]
+  },
+  {
+    "train_idx": 31,
+    "dataset_id": 75,
+    "category": "root_coupled_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_31_id075_root_coupled_smooth",
+    "csv": "tr_31_id075_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      96.68,
+      103.79,
+      82.04,
+      57.67,
+      200.04,
+      104.37
+    ]
+  },
+  {
+    "train_idx": 32,
+    "dataset_id": 76,
+    "category": "root_coupled_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_32_id076_root_coupled_smooth",
+    "csv": "tr_32_id076_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      74.5,
+      74.15,
+      47.57,
+      112.32,
+      77.73,
+      104.48
+    ]
+  },
+  {
+    "train_idx": 33,
+    "dataset_id": 77,
+    "category": "root_coupled_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_33_id077_root_coupled_smooth",
+    "csv": "tr_33_id077_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      50.41,
+      79.01,
+      40.94,
+      57.93,
+      117.52,
+      44.23
+    ]
+  },
+  {
+    "train_idx": 34,
+    "dataset_id": 79,
+    "category": "root_coupled_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4"
+    ],
+    "is_sysid": false,
+    "stem": "tr_34_id079_root_coupled_smooth",
+    "csv": "tr_34_id079_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      82.65,
+      78.78,
+      64.13,
+      116.27,
+      85.12,
+      86.25
+    ]
+  },
+  {
+    "train_idx": 35,
+    "dataset_id": 80,
+    "category": "root_coupled_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_35_id080_root_coupled_smooth",
+    "csv": "tr_35_id080_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      74.56,
+      101.93,
+      61.22,
+      34.93,
+      104.61,
+      86.59
+    ]
+  },
+  {
+    "train_idx": 36,
+    "dataset_id": 81,
+    "category": "root_coupled_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_36_id081_root_coupled_smooth",
+    "csv": "tr_36_id081_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      96.23,
+      103.71,
+      144.87,
+      118.04,
+      45.61,
+      92.3
+    ]
+  },
+  {
+    "train_idx": 37,
+    "dataset_id": 82,
+    "category": "root_coupled_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_37_id082_root_coupled_smooth",
+    "csv": "tr_37_id082_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      56.2,
+      87.28,
+      100.95,
+      138.04,
+      98.72,
+      55.0
+    ]
+  },
+  {
+    "train_idx": 38,
+    "dataset_id": 88,
+    "category": "root_coupled_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_38_id088_root_coupled_smooth",
+    "csv": "tr_38_id088_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      110.61,
+      65.03,
+      58.56,
+      121.99,
+      80.22,
+      129.99
+    ]
+  },
+  {
+    "train_idx": 39,
+    "dataset_id": 93,
+    "category": "root_coupled_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_39_id093_root_coupled_smooth",
+    "csv": "tr_39_id093_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      123.42,
+      101.32,
+      54.23,
+      131.06,
+      32.25,
+      81.11
+    ]
+  },
+  {
+    "train_idx": 40,
+    "dataset_id": 99,
+    "category": "root_coupled_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4"
+    ],
+    "is_sysid": false,
+    "stem": "tr_40_id099_root_coupled_smooth",
+    "csv": "tr_40_id099_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      145.99,
+      98.77,
+      81.17,
+      81.59,
+      61.26,
+      75.93
+    ]
+  },
+  {
+    "train_idx": 41,
+    "dataset_id": 100,
+    "category": "root_coupled_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_41_id100_root_coupled_smooth",
+    "csv": "tr_41_id100_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      152.75,
+      84.65,
+      72.1,
+      120.46,
+      174.41,
+      113.64
+    ]
+  },
+  {
+    "train_idx": 42,
+    "dataset_id": 101,
+    "category": "root_coupled_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_42_id101_root_coupled_smooth",
+    "csv": "tr_42_id101_root_coupled_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      117.08,
+      69.0,
+      115.39,
+      57.5,
+      192.25,
+      116.22
+    ]
+  },
+  {
+    "train_idx": 43,
+    "dataset_id": 107,
+    "category": "root_coupled_sine",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_43_id107_root_coupled_sine",
+    "csv": "tr_43_id107_root_coupled_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      92.94,
+      108.26,
+      110.36,
+      53.17,
+      200.64,
+      130.76
+    ]
+  },
+  {
+    "train_idx": 44,
+    "dataset_id": 110,
+    "category": "root_coupled_sine",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_44_id110_root_coupled_sine",
+    "csv": "tr_44_id110_root_coupled_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      84.6,
+      105.36,
+      123.31,
+      95.96,
+      46.29,
+      123.36
+    ]
+  },
+  {
+    "train_idx": 45,
+    "dataset_id": 111,
+    "category": "root_coupled_sine",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_45_id111_root_coupled_sine",
+    "csv": "tr_45_id111_root_coupled_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      83.59,
+      106.17,
+      86.07,
+      65.67,
+      96.05,
+      89.94
+    ]
+  },
+  {
+    "train_idx": 46,
+    "dataset_id": 115,
+    "category": "root_coupled_sine",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_46_id115_root_coupled_sine",
+    "csv": "tr_46_id115_root_coupled_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      89.86,
+      106.31,
+      73.87,
+      65.38,
+      157.29,
+      94.67
+    ]
+  },
+  {
+    "train_idx": 47,
+    "dataset_id": 117,
+    "category": "root_coupled_sine",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_47_id117_root_coupled_sine",
+    "csv": "tr_47_id117_root_coupled_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      91.44,
+      108.04,
+      81.57,
+      49.7,
+      82.83,
+      111.68
+    ]
+  },
+  {
+    "train_idx": 48,
+    "dataset_id": 118,
+    "category": "root_coupled_sine",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_48_id118_root_coupled_sine",
+    "csv": "tr_48_id118_root_coupled_sine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      104.32,
+      64.22,
+      64.22,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 49,
+    "dataset_id": 122,
+    "category": "root_coupled_step_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_49_id122_root_coupled_step_smooth",
+    "csv": "tr_49_id122_root_coupled_step_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      96.23,
+      77.12,
+      119.06,
+      143.17,
+      51.6,
+      123.11
+    ]
+  },
+  {
+    "train_idx": 50,
+    "dataset_id": 128,
+    "category": "root_coupled_step_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_50_id128_root_coupled_step_smooth",
+    "csv": "tr_50_id128_root_coupled_step_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      74.51,
+      102.23,
+      128.27,
+      103.88,
+      67.87,
+      125.28
+    ]
+  },
+  {
+    "train_idx": 51,
+    "dataset_id": 129,
+    "category": "root_coupled_step_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_51_id129_root_coupled_step_smooth",
+    "csv": "tr_51_id129_root_coupled_step_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      115.06,
+      72.22,
+      42.73,
+      61.7,
+      24.23,
+      89.12
+    ]
+  },
+  {
+    "train_idx": 52,
+    "dataset_id": 130,
+    "category": "root_coupled_step_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3"
+    ],
+    "is_sysid": false,
+    "stem": "tr_52_id130_root_coupled_step_smooth",
+    "csv": "tr_52_id130_root_coupled_step_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      52.97,
+      87.48,
+      143.84,
+      75.41,
+      219.15,
+      113.04
+    ]
+  },
+  {
+    "train_idx": 53,
+    "dataset_id": 131,
+    "category": "root_coupled_step_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_53_id131_root_coupled_step_smooth",
+    "csv": "tr_53_id131_root_coupled_step_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      94.2,
+      70.95,
+      73.9,
+      127.35,
+      33.11,
+      64.94
+    ]
+  },
+  {
+    "train_idx": 54,
+    "dataset_id": 133,
+    "category": "root_coupled_step_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2"
+    ],
+    "is_sysid": false,
+    "stem": "tr_54_id133_root_coupled_step_smooth",
+    "csv": "tr_54_id133_root_coupled_step_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      17.07,
+      88.56,
+      75.01,
+      71.04,
+      225.89,
+      69.39
+    ]
+  },
+  {
+    "train_idx": 55,
+    "dataset_id": 135,
+    "category": "multi_full_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_55_id135_multi_full_smooth",
+    "csv": "tr_55_id135_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      135.11,
+      66.49,
+      37.67,
+      53.14,
+      174.17,
+      71.87
+    ]
+  },
+  {
+    "train_idx": 56,
+    "dataset_id": 140,
+    "category": "multi_full_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_56_id140_multi_full_smooth",
+    "csv": "tr_56_id140_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      129.49,
+      79.9,
+      143.82,
+      123.33,
+      27.01,
+      125.79
+    ]
+  },
+  {
+    "train_idx": 57,
+    "dataset_id": 143,
+    "category": "multi_full_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_57_id143_multi_full_smooth",
+    "csv": "tr_57_id143_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      128.39,
+      101.81,
+      55.05,
+      139.89,
+      62.79,
+      88.55
+    ]
+  },
+  {
+    "train_idx": 58,
+    "dataset_id": 144,
+    "category": "multi_full_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_58_id144_multi_full_smooth",
+    "csv": "tr_58_id144_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      65.87,
+      77.96,
+      55.12,
+      72.26,
+      188.67,
+      113.74
+    ]
+  },
+  {
+    "train_idx": 59,
+    "dataset_id": 148,
+    "category": "multi_full_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_59_id148_multi_full_smooth",
+    "csv": "tr_59_id148_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      19.59,
+      83.88,
+      56.11,
+      128.47,
+      131.17,
+      109.72
+    ]
+  },
+  {
+    "train_idx": 60,
+    "dataset_id": 151,
+    "category": "multi_full_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_60_id151_multi_full_smooth",
+    "csv": "tr_60_id151_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      139.04,
+      96.39,
+      48.76,
+      47.9,
+      205.13,
+      88.13
+    ]
+  },
+  {
+    "train_idx": 61,
+    "dataset_id": 153,
+    "category": "multi_full_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_61_id153_multi_full_smooth",
+    "csv": "tr_61_id153_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      78.7,
+      78.12,
+      107.57,
+      115.9,
+      136.58,
+      135.36
+    ]
+  },
+  {
+    "train_idx": 62,
+    "dataset_id": 155,
+    "category": "multi_full_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_62_id155_multi_full_smooth",
+    "csv": "tr_62_id155_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      91.7,
+      76.63,
+      115.27,
+      86.5,
+      27.33,
+      85.58
+    ]
+  },
+  {
+    "train_idx": 63,
+    "dataset_id": 156,
+    "category": "multi_full_smooth",
+    "speed_tier": "slow",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_63_id156_multi_full_smooth",
+    "csv": "tr_63_id156_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      119.32,
+      84.0,
+      55.28,
+      60.21,
+      130.02,
+      101.33
+    ]
+  },
+  {
+    "train_idx": 64,
+    "dataset_id": 163,
+    "category": "multi_full_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_64_id163_multi_full_smooth",
+    "csv": "tr_64_id163_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      34.68,
+      97.6,
+      112.52,
+      61.54,
+      150.44,
+      93.48
+    ]
+  },
+  {
+    "train_idx": 65,
+    "dataset_id": 164,
+    "category": "multi_full_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_65_id164_multi_full_smooth",
+    "csv": "tr_65_id164_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      107.54,
+      78.86,
+      81.02,
+      75.3,
+      113.63,
+      87.38
+    ]
+  },
+  {
+    "train_idx": 66,
+    "dataset_id": 166,
+    "category": "multi_full_smooth",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_66_id166_multi_full_smooth",
+    "csv": "tr_66_id166_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      38.46,
+      71.75,
+      144.28,
+      79.43,
+      70.08,
+      87.75
+    ]
+  },
+  {
+    "train_idx": 67,
+    "dataset_id": 167,
+    "category": "multi_full_smooth",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_67_id167_multi_full_smooth",
+    "csv": "tr_67_id167_multi_full_smooth.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      56.62,
+      93.17,
+      144.44,
+      68.21,
+      193.03,
+      58.43
+    ]
+  },
+  {
+    "train_idx": 68,
+    "dataset_id": 170,
+    "category": "multi_full_fourier",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_68_id170_multi_full_fourier",
+    "csv": "tr_68_id170_multi_full_fourier.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      89.09,
+      107.83,
+      65.32,
+      111.89,
+      153.45,
+      99.03
+    ]
+  },
+  {
+    "train_idx": 69,
+    "dataset_id": 172,
+    "category": "multi_full_fourier",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_69_id172_multi_full_fourier",
+    "csv": "tr_69_id172_multi_full_fourier.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.51,
+      108.05,
+      104.34,
+      60.8,
+      93.07,
+      88.99
+    ]
+  },
+  {
+    "train_idx": 70,
+    "dataset_id": 173,
+    "category": "multi_full_fourier",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_70_id173_multi_full_fourier",
+    "csv": "tr_70_id173_multi_full_fourier.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      89.93,
+      106.08,
+      78.38,
+      90.38,
+      192.5,
+      92.05
+    ]
+  },
+  {
+    "train_idx": 71,
+    "dataset_id": 179,
+    "category": "multi_full_fourier",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_71_id179_multi_full_fourier",
+    "csv": "tr_71_id179_multi_full_fourier.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      79.99,
+      107.58,
+      99.11,
+      104.4,
+      68.91,
+      104.34
+    ]
+  },
+  {
+    "train_idx": 72,
+    "dataset_id": 182,
+    "category": "multi_full_fourier",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_72_id182_multi_full_fourier",
+    "csv": "tr_72_id182_multi_full_fourier.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      86.23,
+      106.41,
+      111.87,
+      66.08,
+      176.67,
+      104.35
+    ]
+  },
+  {
+    "train_idx": 73,
+    "dataset_id": 183,
+    "category": "multi_full_fourier",
+    "speed_tier": "mixed",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "is_sysid": false,
+    "stem": "tr_73_id183_multi_full_fourier",
+    "csv": "tr_73_id183_multi_full_fourier.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      89.24,
+      109.92,
+      63.2,
+      77.75,
+      184.8,
+      91.81
+    ]
+  },
+  {
+    "train_idx": 74,
+    "dataset_id": 185,
+    "category": "multi_pick_place_like",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_74_id185_multi_pick_place_like",
+    "csv": "tr_74_id185_multi_pick_place_like.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      140.46,
+      101.48,
+      61.46,
+      47.52,
+      174.97,
+      44.35
+    ]
+  },
+  {
+    "train_idx": 75,
+    "dataset_id": 191,
+    "category": "multi_pick_place_like",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_75_id191_multi_pick_place_like",
+    "csv": "tr_75_id191_multi_pick_place_like.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      51.11,
+      101.27,
+      76.78,
+      67.56,
+      175.56,
+      37.18
+    ]
+  },
+  {
+    "train_idx": 76,
+    "dataset_id": 192,
+    "category": "multi_pick_place_like",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_76_id192_multi_pick_place_like",
+    "csv": "tr_76_id192_multi_pick_place_like.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      24.36,
+      93.38,
+      59.27,
+      61.81,
+      62.44,
+      47.56
+    ]
+  },
+  {
+    "train_idx": 77,
+    "dataset_id": 193,
+    "category": "multi_pick_place_like",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_77_id193_multi_pick_place_like",
+    "csv": "tr_77_id193_multi_pick_place_like.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      119.24,
+      83.63,
+      63.31,
+      68.75,
+      175.66,
+      49.14
+    ]
+  },
+  {
+    "train_idx": 78,
+    "dataset_id": 194,
+    "category": "multi_pick_place_like",
+    "speed_tier": "fast",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_78_id194_multi_pick_place_like",
+    "csv": "tr_78_id194_multi_pick_place_like.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      106.73,
+      93.51,
+      80.96,
+      58.89,
+      159.34,
+      34.4
+    ]
+  },
+  {
+    "train_idx": 79,
+    "dataset_id": 196,
+    "category": "multi_pick_place_like",
+    "speed_tier": "medium",
+    "active_joints": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper"
+    ],
+    "is_sysid": false,
+    "stem": "tr_79_id196_multi_pick_place_like",
+    "csv": "tr_79_id196_multi_pick_place_like.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      37.25,
+      95.75,
+      83.9,
+      74.82,
+      41.9,
+      53.87
+    ]
+  },
+  {
+    "train_idx": 80,
+    "dataset_id": -1,
+    "category": "sysid_multistep",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_00_j1_multistep",
+    "csv": "sysid_00_j1_multistep.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 81,
+    "dataset_id": -1,
+    "category": "sysid_multistep",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_01_j2_multistep",
+    "csv": "sysid_01_j2_multistep.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 82,
+    "dataset_id": -1,
+    "category": "sysid_multistep",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_02_j3_multistep",
+    "csv": "sysid_02_j3_multistep.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 83,
+    "dataset_id": -1,
+    "category": "sysid_multistep",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_03_j4_multistep",
+    "csv": "sysid_03_j4_multistep.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 84,
+    "dataset_id": -1,
+    "category": "sysid_multistep",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_04_j5_multistep",
+    "csv": "sysid_04_j5_multistep.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 85,
+    "dataset_id": -1,
+    "category": "sysid_chirp",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_05_root_chirp",
+    "csv": "sysid_05_root_chirp.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 86,
+    "dataset_id": -1,
+    "category": "sysid_chirp",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_06_wrist_chirp",
+    "csv": "sysid_06_wrist_chirp.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  },
+  {
+    "train_idx": 87,
+    "dataset_id": -1,
+    "category": "sysid_coupled",
+    "speed_tier": "sysid",
+    "active_joints": [
+      "sysid"
+    ],
+    "is_sysid": true,
+    "stem": "sysid_07_coupled_multisine",
+    "csv": "sysid_07_coupled_multisine.csv",
+    "steps": 300,
+    "start_q_des_deg": [
+      90.0,
+      95.0,
+      75.0,
+      75.0,
+      90.0,
+      90.0
+    ]
+  }
+]
