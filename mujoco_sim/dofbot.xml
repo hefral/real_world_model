@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Yahboom DOFBOT 5-DOF Arm + Controllable Parallel Gripper (S6) MuJoCo MJCF model
+  Auto-generated from assets/urdf/dofbot.urdf via mujoco_sim/convert_urdf.py
+
+  Geom groups (toggle with keys 0-5 in MuJoCo viewer):
+    group 2: High-detail visual meshes (contype=0, conaffinity=0)
+    group 3: Simplified primitive collision geoms (box & cylinder ONLY, fast for RL/training)
+
+  Control convention (6 actuators: act_joint1..act_joint5, act_gripper):
+    Arm joints (rad):  q_rad = (servo_deg - 90) * pi / 180
+    Gripper (meters):  ctrl in [0.0, 0.030] m half-gap (0=closed, 0.030=60mm open)
+                       mapping to S6 servo [160..20 deg]: S6 = 160 - 140 * (ctrl / 0.030)
+-->
+<mujoco model="dofbot">
+  <compiler angle="radian" meshdir="../assets/meshes" autolimits="true"/>
+
+  <option integrator="implicitfast" timestep="0.002" gravity="0 0 -9.81"/>
+
+  <default>
+    <!-- Calibrated to 7.4V bus servo datasheet:
+         Operating torque >= 15 kgf.cm (1.47 N.m), Max stall >= 20 kgf.cm (1.96 N.m),
+         No-load speed <= 0.24 s / 60 deg (4.36 rad/s) -> back-EMF damping ~0.41 N.m.s/rad -->
+    <default class="dofbot_joint">
+      <joint type="hinge" damping="0.41" armature="0.010" frictionloss="0.04"/>
+    </default>
+    <default class="gripper_joint">
+      <joint type="slide" damping="0.8" armature="0.004" frictionloss="0.02"/>
+    </default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+    </default>
+    <default class="collision">
+      <geom contype="1" conaffinity="1" group="3" density="0" rgba="1.0 0.45 0.1 0.45" solimp="0.9 0.95 0.001" solref="0.02 1"/>
+    </default>
+  </default>
+
+  <asset>
+    <material name="base_link_mat" rgba="0.5922 0.6667 0.6824 1" specular="0.35" shininess="0.3"/>
+    <material name="link1_mat" rgba="0 0.6275 0.2353 1" specular="0.35" shininess="0.3"/>
+    <material name="link2_mat" rgba="0.5922 0.6667 0.6824 1" specular="0.35" shininess="0.3"/>
+    <material name="link3_mat" rgba="0 0.6275 0.2353 1" specular="0.35" shininess="0.3"/>
+    <material name="link4_mat" rgba="0.5922 0.6667 0.6824 1" specular="0.35" shininess="0.3"/>
+    <material name="link5_mat" rgba="1 1 1 1" specular="0.35" shininess="0.3"/>
+    <material name="gripper_mat" rgba="0.92 0.95 0.98 1" specular="0.35" shininess="0.3"/>
+
+    <mesh name="base_link" content_type="model/stl" file="base_link.STL"/>
+    <mesh name="link1" content_type="model/stl" file="link1.STL"/>
+    <mesh name="link2" content_type="model/stl" file="link2.STL"/>
+    <mesh name="link3" content_type="model/stl" file="link3.STL"/>
+    <mesh name="link4" content_type="model/stl" file="link4.STL"/>
+    <mesh name="link5_base" content_type="model/stl" file="../../mujoco_sim/meshes/link5_base.STL"/>
+    <mesh name="gripper_left" content_type="model/stl" file="../../mujoco_sim/meshes/gripper_left.STL"/>
+    <mesh name="gripper_right" content_type="model/stl" file="../../mujoco_sim/meshes/gripper_right.STL"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link" pos="0 0 0.0005">
+      <inertial pos="1.32958e-05 -0.038561 0.0285214" quat="0.423828 0.561717 -0.566982 0.428223" mass="0.991598" diaginertia="0.00341767 0.00332336 0.0009314"/>
+      <site name="base_site" pos="0 0 0" size="0.005" rgba="0.2 0.6 1 0.8" group="4"/>
+      <geom name="base_link_visual" class="visual" mesh="base_link" material="base_link_mat"/>
+      <geom class="collision" name="base_plate_col" type="box" pos="0 -0.070 0.005" size="0.060 0.130 0.005"/>
+      <geom class="collision" name="base_turret_col" type="cylinder" pos="0 0 0.045" size="0.040 0.035"/>
+      <body name="link1" pos="0 0 0.06605" quat="0.999985 -0.00540247 0 0">
+        <inertial pos="-4.53599e-07 -3.20335e-07 0.0163278" quat="0.50002 0.49998 0.499987 0.500013" mass="0.060727" diaginertia="1.74584e-05 1.54122e-05 1.35042e-05"/>
+        <joint name="joint1" class="dofbot_joint" axis="0 0 1" range="-1.5708 1.5708"/>
+        <geom name="link1_visual" class="visual" mesh="link1" material="link1_mat"/>
+        <geom class="collision" name="link1_col" type="cylinder" pos="0 0 0.026" size="0.028 0.026"/>
+        <body name="link2" pos="0 -0.00031873 0.04145" quat="0.707105 0 0.707108 0">
+          <inertial pos="-0.0196266 -0.00207643 -0.000145824" quat="0.504596 0.51012 0.491715 0.493332" mass="0.161625" diaginertia="9.46046e-05 8.57088e-05 2.22656e-05"/>
+          <joint name="joint2" class="dofbot_joint" axis="0 0 1" range="-1.5708 1.5708"/>
+          <geom name="link2_visual" class="visual" mesh="link2" material="link2_mat"/>
+          <geom class="collision" name="link2_col" type="box" pos="-0.040 -0.003 0" size="0.0535 0.015 0.021"/>
+          <body name="link3" pos="-0.08285 0 0">
+            <inertial pos="-0.019627 -0.00207648 -0.000716085" quat="0.506225 0.508494 0.491701 0.493356" mass="0.161621" diaginertia="9.46064e-05 8.57064e-05 2.22698e-05"/>
+            <joint name="joint3" class="dofbot_joint" axis="0 0 1" range="-1.5708 1.5708"/>
+            <geom name="link3_visual" class="visual" mesh="link3" material="link3_mat"/>
+            <geom class="collision" name="link3_col" type="box" pos="-0.040 -0.003 -0.0006" size="0.0535 0.015 0.021"/>
+            <body name="link4" pos="-0.08285 0 0" quat="0.999991 0 0 0.00415404">
+              <inertial pos="-0.0358653 -0.00334804 -0.000901877" quat="0.0424249 0.70635 -0.0488904 0.704897" mass="0.344419" diaginertia="0.000292273 0.000211227 0.000116568"/>
+              <joint name="joint4" class="dofbot_joint" axis="0 0 1" range="-1.5708 1.5708"/>
+              <geom name="link4_visual" class="visual" mesh="link4" material="link4_mat"/>
+              <geom class="collision" name="link4_wrist_col" type="box" pos="-0.0315 -0.0025 -0.0005" size="0.0455 0.0175 0.019"/>
+              <geom class="collision" name="link4_servo_col" type="box" pos="-0.060 0.024 -0.0005" size="0.015 0.009 0.0155"/>
+              <geom class="collision" name="link4_cam_plate_col" type="box" pos="-0.0385 -0.050 -0.0005" size="0.005 0.030 0.0155"/>
+              <geom class="collision" name="link4_cam_lens_col" type="cylinder" pos="-0.0545 -0.0575 -0.0005" quat="0.707107 0 0.707107 0" size="0.0105 0.0115"/>
+              <body name="link5" pos="-0.07385 -0.001 0" quat="0.707388 0 -0.706825 0">
+                <inertial pos="0.00156521 0.00410935 0.0238168" quat="0.689685 0.00246539 0.108578 0.715919" mass="0.0365239" diaginertia="7.90844e-06 6.29846e-06 3.47708e-06"/>
+                <joint name="joint5" class="dofbot_joint" axis="0 0 1" range="-1.5708 3.1416"/>
+                <geom name="link5_visual" class="visual" mesh="link5_base" material="link5_mat"/>
+                <geom name="link5_rail_visual" type="box" contype="0" conaffinity="0" group="2" density="0" pos="0 -0.0015 0.044" size="0.042 0.0028 0.0035" rgba="0.82 0.85 0.88 1"/>
+                <geom class="collision" name="link5_palm_col" type="box" pos="0 0.0045 0.0265" size="0.024 0.0155 0.0265"/>
+                <site name="ee_site" pos="0 0 0.0875" size="0.005" rgba="1 0.2 0.2 0.9"/>
+                <body name="gripper_left" pos="-0.0005 0 0">
+                  <inertial pos="-0.010214 -0.0015 0.0644879" quat="0.699061 0.106365 0.106365 0.699061" mass="0.008" diaginertia="1e-06 1e-06 1e-06"/>
+                  <joint name="gripper_left_joint" class="gripper_joint" axis="-1 0 0" range="0 0.03"/>
+                  <geom name="gripper_left_visual" class="visual" mesh="gripper_left" material="gripper_mat"/>
+                  <geom class="collision" name="gripper_left_col" type="box" pos="-0.0108 -0.0015 0.0635" size="0.0108 0.0035 0.024"/>
+                </body>
+                <body name="gripper_right" pos="0.0005 0 0">
+                  <inertial pos="0.010214 -0.0015 0.0644879" quat="0.699061 -0.106365 -0.106365 0.699061" mass="0.008" diaginertia="1e-06 1e-06 1e-06"/>
+                  <joint name="gripper_right_joint" class="gripper_joint" axis="1 0 0" range="0 0.03"/>
+                  <geom name="gripper_right_visual" class="visual" mesh="gripper_right" material="gripper_mat"/>
+                  <geom class="collision" name="gripper_right_col" type="box" pos="0.0108 -0.0015 0.0635" size="0.0108 0.0035 0.024"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="world" body2="base_link"/>
+    <exclude body1="base_link" body2="link1"/>
+    <exclude body1="link1" body2="link2"/>
+    <exclude body1="link2" body2="link3"/>
+    <exclude body1="link3" body2="link4"/>
+    <exclude body1="link4" body2="link5"/>
+    <exclude body1="link5" body2="gripper_left"/>
+    <exclude body1="link5" body2="gripper_right"/>
+    <exclude body1="gripper_left" body2="gripper_right"/>
+  </contact>
+
+  <tendon>
+    <!-- Average opening of left & right jaws (0.0 = closed, 0.030 = 60mm full open) -->
+    <fixed name="gripper_tendon">
+      <joint joint="gripper_left_joint" coef="0.5"/>
+      <joint joint="gripper_right_joint" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <!-- Enforce symmetric opening/closing of both gripper jaws -->
+    <joint joint1="gripper_left_joint" joint2="gripper_right_joint" solimp="0.95 0.99 0.001" solref="0.005 1"/>
+  </equality>
+
+  <actuator>
+    <!-- Servo datasheet (7.4V): rated >= 1.47 N.m (15 kgf.cm), stall >= 1.96 N.m (20 kgf.cm),
+         no-load speed <= 0.24 s/60 deg (4.36 rad/s). -->
+    <position name="act_joint1" joint="joint1" kp="30" kv="0.6" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
+    <position name="act_joint2" joint="joint2" kp="38" kv="0.8" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
+    <position name="act_joint3" joint="joint3" kp="34" kv="0.7" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
+    <position name="act_joint4" joint="joint4" kp="26" kv="0.5" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
+    <position name="act_joint5" joint="joint5" kp="22" kv="0.4" ctrlrange="-1.5708 3.1416" forcerange="-1.96 1.96"/>
+    <!-- S6 parallel gripper (same servo through ~25mm linkage): 0.000..0.030m half-gap <-> 160..20 deg -->
+    <position name="act_gripper" tendon="gripper_tendon" kp="80" kv="2.0" ctrlrange="0 0.03" forcerange="-20 20"/>
+  </actuator>
+
+  <sensor>
+    <jointpos name="pos_joint1" joint="joint1"/>
+    <jointpos name="pos_joint2" joint="joint2"/>
+    <jointpos name="pos_joint3" joint="joint3"/>
+    <jointpos name="pos_joint4" joint="joint4"/>
+    <jointpos name="pos_joint5" joint="joint5"/>
+    <tendonpos name="pos_gripper" tendon="gripper_tendon"/>
+    <jointvel name="vel_joint1" joint="joint1"/>
+    <jointvel name="vel_joint2" joint="joint2"/>
+    <jointvel name="vel_joint3" joint="joint3"/>
+    <jointvel name="vel_joint4" joint="joint4"/>
+    <jointvel name="vel_joint5" joint="joint5"/>
+    <tendonvel name="vel_gripper" tendon="gripper_tendon"/>
+    <framepos name="ee_pos" objtype="site" objname="ee_site"/>
+    <framequat name="ee_quat" objtype="site" objname="ee_site"/>
+  </sensor>
+
+  <keyframe>
+    <!-- home: all arm joints at 0 rad (90 deg), gripper half-open (0.020 m -> 40mm gap) -->
+    <key name="home" qpos="0 0 0 0 0 0.02 0.02" ctrl="0 0 0 0 0 0.02"/>
+    <!-- ready: folded standby pose [90,135,20,25,90] deg + gripper open 0.022 m -->
+    <key name="ready" qpos="0 0.785398 -1.22173 -1.13446 0 0.022 0.022" ctrl="0 0.785398 -1.22173 -1.13446 0 0.022"/>
+  </keyframe>
+</mujoco>

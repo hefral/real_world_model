@@ -1,0 +1,5491 @@
+{
+  "dataset_name": "dofbot_tracking_200",
+  "seed": 42,
+  "num_trajectories": 200,
+  "dt": 0.02,
+  "sample_rate_hz": 50,
+  "duration_s": 6.0,
+  "num_steps": 301,
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "gripper"
+  ],
+  "joint_units": [
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "m"
+  ],
+  "min_clearance_threshold_mm": 3.0,
+  "min_clearance_mm_global": 4.782,
+  "max_arm_vel_limit_rads": 4.0,
+  "max_arm_vel_global_rads": 2.835,
+  "collision_count": 0,
+  "category_counts": {
+    "single_step": 24,
+    "single_sine": 27,
+    "single_smooth": 19,
+    "root_coupled_smooth": 35,
+    "root_coupled_sine": 15,
+    "root_coupled_step_smooth": 15,
+    "multi_full_smooth": 35,
+    "multi_full_fourier": 15,
+    "multi_pick_place_like": 15
+  },
+  "root_joint_participation": {
+    "count": 174,
+    "total": 200,
+    "ratio_pct": 87.0
+  },
+  "fields": {
+    "t": "(T,) timestamps in seconds (50 Hz)",
+    "q_des": "(T, 6) reference joint positions [J1..J5 rad, gripper m]",
+    "qd_des": "(T, 6) reference joint velocities [J1..J5 rad/s, gripper m/s]",
+    "qdd_des": "(T, 6) reference joint accelerations [J1..J5 rad/s^2, gripper m/s^2]",
+    "servo_des_deg": "(T, 6) real DOFBOT servo angle commands [S1..S6 deg], S6: 0-60mm <-> 160-20 deg",
+    "ee_pos_des": "(T, 3) reference end-effector world XYZ (m)",
+    "ee_quat_des": "(T, 4) reference end-effector world quaternion [w,x,y,z]",
+    "q_sim": "(T, 6) MuJoCo 500 Hz closed-loop simulated joint positions",
+    "qd_sim": "(T, 6) MuJoCo 500 Hz closed-loop simulated joint velocities",
+    "tau_sim": "(T, 6) MuJoCo actuator forces/torques [J1..J5 N*m, gripper N]",
+    "ee_pos_sim": "(T, 3) simulated end-effector world XYZ (m)",
+    "ee_quat_sim": "(T, 4) simulated end-effector world quaternion [w,x,y,z]",
+    "min_clearance_des": "(T,) minimum signed distance along q_des (m, capped at 0.05m)",
+    "min_clearance_sim": "(T,) minimum signed distance along q_sim (m, capped at 0.05m)",
+    "servo_des_rad": "(T, 6) unified 6-DOF servo target angles in radians centered at 90 deg"
+  },
+  "trajectories": [
+    {
+      "id": 0,
+      "file": "trajectories/traj_000.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.508,
+      "max_track_err_deg": 2.062,
+      "max_arm_vel_rads": 2.277,
+      "max_arm_tau_nm": 1.549
+    },
+    {
+      "id": 1,
+      "file": "trajectories/traj_001.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.677,
+      "max_track_err_deg": 1.954,
+      "max_arm_vel_rads": 2.13,
+      "max_arm_tau_nm": 1.39
+    },
+    {
+      "id": 2,
+      "file": "trajectories/traj_002.npz",
+      "category": "single_step",
+      "subcategory": "medium",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 阶跃响应 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.171,
+      "max_track_err_deg": 1.379,
+      "max_arm_vel_rads": 1.52,
+      "max_arm_tau_nm": 1.029
+    },
+    {
+      "id": 3,
+      "file": "trajectories/traj_003.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.665,
+      "max_track_err_deg": 2.128,
+      "max_arm_vel_rads": 2.608,
+      "max_arm_tau_nm": 2.314
+    },
+    {
+      "id": 4,
+      "file": "trajectories/traj_004.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.28,
+      "max_track_err_deg": 1.981,
+      "max_arm_vel_rads": 2.048,
+      "max_arm_tau_nm": 1.05
+    },
+    {
+      "id": 5,
+      "file": "trajectories/traj_005.npz",
+      "category": "single_step",
+      "subcategory": "slow",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 阶跃响应 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.553,
+      "max_track_err_deg": 1.244,
+      "max_arm_vel_rads": 1.286,
+      "max_arm_tau_nm": 0.66
+    },
+    {
+      "id": 6,
+      "file": "trajectories/traj_006.npz",
+      "category": "single_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 正弦响应 (slow_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.604,
+      "max_track_err_deg": 0.987,
+      "max_arm_vel_rads": 1.196,
+      "max_arm_tau_nm": 1.033
+    },
+    {
+      "id": 7,
+      "file": "trajectories/traj_007.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.77,
+      "max_track_err_deg": 1.843,
+      "max_arm_vel_rads": 1.902,
+      "max_arm_tau_nm": 0.969
+    },
+    {
+      "id": 8,
+      "file": "trajectories/traj_008.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.824,
+      "max_track_err_deg": 1.998,
+      "max_arm_vel_rads": 2.391,
+      "max_arm_tau_nm": 2.025
+    },
+    {
+      "id": 9,
+      "file": "trajectories/traj_009.npz",
+      "category": "single_sine",
+      "subcategory": "chirp_sine",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 正弦响应 (chirp_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.335,
+      "max_track_err_deg": 1.259,
+      "max_arm_vel_rads": 1.454,
+      "max_arm_tau_nm": 1.128
+    },
+    {
+      "id": 10,
+      "file": "trajectories/traj_010.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.6,
+      "max_track_err_deg": 1.469,
+      "max_arm_vel_rads": 1.543,
+      "max_arm_tau_nm": 0.86
+    },
+    {
+      "id": 11,
+      "file": "trajectories/traj_011.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.95,
+      "max_track_err_deg": 1.467,
+      "max_arm_vel_rads": 1.809,
+      "max_arm_tau_nm": 1.621
+    },
+    {
+      "id": 12,
+      "file": "trajectories/traj_012.npz",
+      "category": "single_smooth",
+      "subcategory": "slow_spline",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 平滑多点运动 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.215,
+      "max_track_err_deg": 0.253,
+      "max_arm_vel_rads": 0.259,
+      "max_arm_tau_nm": 0.223
+    },
+    {
+      "id": 13,
+      "file": "trajectories/traj_013.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.103,
+      "max_track_err_deg": 1.11,
+      "max_arm_vel_rads": 1.216,
+      "max_arm_tau_nm": 0.805
+    },
+    {
+      "id": 14,
+      "file": "trajectories/traj_014.npz",
+      "category": "single_smooth",
+      "subcategory": "fast_spline",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 平滑多点运动 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.093,
+      "max_track_err_deg": 1.536,
+      "max_arm_vel_rads": 1.663,
+      "max_arm_tau_nm": 1.055
+    },
+    {
+      "id": 15,
+      "file": "trajectories/traj_015.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1"
+      ],
+      "active_joint_indices": [
+        0
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint1 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.92,
+      "max_track_err_deg": 0.963,
+      "max_arm_vel_rads": 1.011,
+      "max_arm_tau_nm": 0.562
+    },
+    {
+      "id": 16,
+      "file": "trajectories/traj_016.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.388,
+      "max_track_err_deg": 2.28,
+      "max_arm_vel_rads": 2.555,
+      "max_arm_tau_nm": 3.696
+    },
+    {
+      "id": 17,
+      "file": "trajectories/traj_017.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.561,
+      "max_track_err_deg": 1.906,
+      "max_arm_vel_rads": 2.424,
+      "max_arm_tau_nm": 3.455
+    },
+    {
+      "id": 18,
+      "file": "trajectories/traj_018.npz",
+      "category": "single_step",
+      "subcategory": "medium",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 阶跃响应 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.88,
+      "max_track_err_deg": 1.47,
+      "max_arm_vel_rads": 1.663,
+      "max_arm_tau_nm": 2.67
+    },
+    {
+      "id": 19,
+      "file": "trajectories/traj_019.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.97,
+      "max_track_err_deg": 2.095,
+      "max_arm_vel_rads": 2.59,
+      "max_arm_tau_nm": 3.613
+    },
+    {
+      "id": 20,
+      "file": "trajectories/traj_020.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.995,
+      "max_track_err_deg": 1.992,
+      "max_arm_vel_rads": 2.524,
+      "max_arm_tau_nm": 3.178
+    },
+    {
+      "id": 21,
+      "file": "trajectories/traj_021.npz",
+      "category": "single_step",
+      "subcategory": "slow",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 阶跃响应 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.933,
+      "max_track_err_deg": 0.99,
+      "max_arm_vel_rads": 1.284,
+      "max_arm_tau_nm": 1.744
+    },
+    {
+      "id": 22,
+      "file": "trajectories/traj_022.npz",
+      "category": "single_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 正弦响应 (slow_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.046,
+      "max_track_err_deg": 1.612,
+      "max_arm_vel_rads": 2.108,
+      "max_arm_tau_nm": 2.813
+    },
+    {
+      "id": 23,
+      "file": "trajectories/traj_023.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.477,
+      "max_track_err_deg": 1.717,
+      "max_arm_vel_rads": 1.974,
+      "max_arm_tau_nm": 2.487
+    },
+    {
+      "id": 24,
+      "file": "trajectories/traj_024.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.06,
+      "max_track_err_deg": 1.57,
+      "max_arm_vel_rads": 1.905,
+      "max_arm_tau_nm": 2.538
+    },
+    {
+      "id": 25,
+      "file": "trajectories/traj_025.npz",
+      "category": "single_sine",
+      "subcategory": "chirp_sine",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 正弦响应 (chirp_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.24,
+      "max_track_err_deg": 1.697,
+      "max_arm_vel_rads": 2.02,
+      "max_arm_tau_nm": 2.663
+    },
+    {
+      "id": 26,
+      "file": "trajectories/traj_026.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.556,
+      "max_track_err_deg": 1.674,
+      "max_arm_vel_rads": 2.077,
+      "max_arm_tau_nm": 2.849
+    },
+    {
+      "id": 27,
+      "file": "trajectories/traj_027.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.782,
+      "max_track_err_deg": 1.832,
+      "max_arm_vel_rads": 2.383,
+      "max_arm_tau_nm": 3.101
+    },
+    {
+      "id": 28,
+      "file": "trajectories/traj_028.npz",
+      "category": "single_smooth",
+      "subcategory": "slow_spline",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 平滑多点运动 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.205,
+      "max_track_err_deg": 0.564,
+      "max_arm_vel_rads": 0.847,
+      "max_arm_tau_nm": 1.551
+    },
+    {
+      "id": 29,
+      "file": "trajectories/traj_029.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.928,
+      "max_track_err_deg": 0.78,
+      "max_arm_vel_rads": 1.226,
+      "max_arm_tau_nm": 2.223
+    },
+    {
+      "id": 30,
+      "file": "trajectories/traj_030.npz",
+      "category": "single_smooth",
+      "subcategory": "fast_spline",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 平滑多点运动 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.412,
+      "max_track_err_deg": 0.89,
+      "max_arm_vel_rads": 1.203,
+      "max_arm_tau_nm": 1.984
+    },
+    {
+      "id": 31,
+      "file": "trajectories/traj_031.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2"
+      ],
+      "active_joint_indices": [
+        1
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint2 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.859,
+      "max_track_err_deg": 1.154,
+      "max_arm_vel_rads": 1.479,
+      "max_arm_tau_nm": 2.043
+    },
+    {
+      "id": 32,
+      "file": "trajectories/traj_032.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.738,
+      "max_track_err_deg": 1.905,
+      "max_arm_vel_rads": 2.257,
+      "max_arm_tau_nm": 1.967
+    },
+    {
+      "id": 33,
+      "file": "trajectories/traj_033.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.539,
+      "max_track_err_deg": 1.856,
+      "max_arm_vel_rads": 2.105,
+      "max_arm_tau_nm": 1.608
+    },
+    {
+      "id": 34,
+      "file": "trajectories/traj_034.npz",
+      "category": "single_step",
+      "subcategory": "medium",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 阶跃响应 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.704,
+      "max_track_err_deg": 1.236,
+      "max_arm_vel_rads": 1.508,
+      "max_arm_tau_nm": 1.432
+    },
+    {
+      "id": 35,
+      "file": "trajectories/traj_035.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.828,
+      "max_track_err_deg": 2.015,
+      "max_arm_vel_rads": 2.229,
+      "max_arm_tau_nm": 2.384
+    },
+    {
+      "id": 36,
+      "file": "trajectories/traj_036.npz",
+      "category": "single_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 正弦响应 (slow_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.48,
+      "max_track_err_deg": 1.626,
+      "max_arm_vel_rads": 1.992,
+      "max_arm_tau_nm": 2.098
+    },
+    {
+      "id": 37,
+      "file": "trajectories/traj_037.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.297,
+      "max_track_err_deg": 1.843,
+      "max_arm_vel_rads": 2.217,
+      "max_arm_tau_nm": 2.009
+    },
+    {
+      "id": 38,
+      "file": "trajectories/traj_038.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.254,
+      "max_track_err_deg": 1.432,
+      "max_arm_vel_rads": 1.647,
+      "max_arm_tau_nm": 1.458
+    },
+    {
+      "id": 39,
+      "file": "trajectories/traj_039.npz",
+      "category": "single_sine",
+      "subcategory": "chirp_sine",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 正弦响应 (chirp_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.195,
+      "max_track_err_deg": 1.545,
+      "max_arm_vel_rads": 1.783,
+      "max_arm_tau_nm": 1.448
+    },
+    {
+      "id": 40,
+      "file": "trajectories/traj_040.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.903,
+      "max_track_err_deg": 1.478,
+      "max_arm_vel_rads": 1.569,
+      "max_arm_tau_nm": 1.74
+    },
+    {
+      "id": 41,
+      "file": "trajectories/traj_041.npz",
+      "category": "single_smooth",
+      "subcategory": "slow_spline",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 平滑多点运动 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.337,
+      "max_track_err_deg": 0.775,
+      "max_arm_vel_rads": 0.904,
+      "max_arm_tau_nm": 0.844
+    },
+    {
+      "id": 42,
+      "file": "trajectories/traj_042.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.547,
+      "max_track_err_deg": 0.808,
+      "max_arm_vel_rads": 0.943,
+      "max_arm_tau_nm": 0.836
+    },
+    {
+      "id": 43,
+      "file": "trajectories/traj_043.npz",
+      "category": "single_smooth",
+      "subcategory": "fast_spline",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint3"
+      ],
+      "active_joint_indices": [
+        2
+      ],
+      "has_root_joint": true,
+      "description": "单关节 joint3 平滑多点运动 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.213,
+      "max_track_err_deg": 1.415,
+      "max_arm_vel_rads": 1.739,
+      "max_arm_tau_nm": 1.743
+    },
+    {
+      "id": 44,
+      "file": "trajectories/traj_044.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.528,
+      "max_track_err_deg": 2.281,
+      "max_arm_vel_rads": 2.24,
+      "max_arm_tau_nm": 1.171
+    },
+    {
+      "id": 45,
+      "file": "trajectories/traj_045.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.398,
+      "max_track_err_deg": 2.13,
+      "max_arm_vel_rads": 2.181,
+      "max_arm_tau_nm": 1.053
+    },
+    {
+      "id": 46,
+      "file": "trajectories/traj_046.npz",
+      "category": "single_step",
+      "subcategory": "medium",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 阶跃响应 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.479,
+      "max_track_err_deg": 1.446,
+      "max_arm_vel_rads": 1.448,
+      "max_arm_tau_nm": 0.65
+    },
+    {
+      "id": 47,
+      "file": "trajectories/traj_047.npz",
+      "category": "single_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 正弦响应 (slow_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.684,
+      "max_track_err_deg": 1.716,
+      "max_arm_vel_rads": 1.685,
+      "max_arm_tau_nm": 0.668
+    },
+    {
+      "id": 48,
+      "file": "trajectories/traj_048.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.298,
+      "max_track_err_deg": 1.766,
+      "max_arm_vel_rads": 1.709,
+      "max_arm_tau_nm": 0.808
+    },
+    {
+      "id": 49,
+      "file": "trajectories/traj_049.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.323,
+      "max_track_err_deg": 2.193,
+      "max_arm_vel_rads": 2.123,
+      "max_arm_tau_nm": 1.13
+    },
+    {
+      "id": 50,
+      "file": "trajectories/traj_050.npz",
+      "category": "single_sine",
+      "subcategory": "chirp_sine",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 正弦响应 (chirp_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.072,
+      "max_track_err_deg": 1.511,
+      "max_arm_vel_rads": 1.509,
+      "max_arm_tau_nm": 0.657
+    },
+    {
+      "id": 51,
+      "file": "trajectories/traj_051.npz",
+      "category": "single_smooth",
+      "subcategory": "slow_spline",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 平滑多点运动 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.874,
+      "max_track_err_deg": 0.875,
+      "max_arm_vel_rads": 0.81,
+      "max_arm_tau_nm": 0.355
+    },
+    {
+      "id": 52,
+      "file": "trajectories/traj_052.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.101,
+      "max_track_err_deg": 0.563,
+      "max_arm_vel_rads": 0.639,
+      "max_arm_tau_nm": 0.781
+    },
+    {
+      "id": 53,
+      "file": "trajectories/traj_053.npz",
+      "category": "single_smooth",
+      "subcategory": "fast_spline",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint4"
+      ],
+      "active_joint_indices": [
+        3
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint4 平滑多点运动 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.913,
+      "max_track_err_deg": 0.525,
+      "max_arm_vel_rads": 0.484,
+      "max_arm_tau_nm": 0.22
+    },
+    {
+      "id": 54,
+      "file": "trajectories/traj_054.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.207,
+      "max_track_err_deg": 2.009,
+      "max_arm_vel_rads": 2.333,
+      "max_arm_tau_nm": 0.734
+    },
+    {
+      "id": 55,
+      "file": "trajectories/traj_055.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.573,
+      "max_track_err_deg": 1.797,
+      "max_arm_vel_rads": 2.085,
+      "max_arm_tau_nm": 0.655
+    },
+    {
+      "id": 56,
+      "file": "trajectories/traj_056.npz",
+      "category": "single_step",
+      "subcategory": "medium",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 阶跃响应 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.632,
+      "max_track_err_deg": 1.118,
+      "max_arm_vel_rads": 1.292,
+      "max_arm_tau_nm": 0.492
+    },
+    {
+      "id": 57,
+      "file": "trajectories/traj_057.npz",
+      "category": "single_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 正弦响应 (slow_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.243,
+      "max_track_err_deg": 1.536,
+      "max_arm_vel_rads": 1.78,
+      "max_arm_tau_nm": 0.556
+    },
+    {
+      "id": 58,
+      "file": "trajectories/traj_058.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.49,
+      "max_track_err_deg": 1.78,
+      "max_arm_vel_rads": 2.066,
+      "max_arm_tau_nm": 0.65
+    },
+    {
+      "id": 59,
+      "file": "trajectories/traj_059.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.998,
+      "max_track_err_deg": 1.784,
+      "max_arm_vel_rads": 2.07,
+      "max_arm_tau_nm": 0.652
+    },
+    {
+      "id": 60,
+      "file": "trajectories/traj_060.npz",
+      "category": "single_smooth",
+      "subcategory": "slow_spline",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 平滑多点运动 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.231,
+      "max_track_err_deg": 0.788,
+      "max_arm_vel_rads": 0.905,
+      "max_arm_tau_nm": 0.274
+    },
+    {
+      "id": 61,
+      "file": "trajectories/traj_061.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint5"
+      ],
+      "active_joint_indices": [
+        4
+      ],
+      "has_root_joint": false,
+      "description": "单关节 joint5 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.754,
+      "max_track_err_deg": 1.006,
+      "max_arm_vel_rads": 1.162,
+      "max_arm_tau_nm": 0.358
+    },
+    {
+      "id": 62,
+      "file": "trajectories/traj_062.npz",
+      "category": "single_step",
+      "subcategory": "sharp_fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 阶跃响应 (sharp_fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.054,
+      "max_track_err_deg": 0.064,
+      "max_arm_vel_rads": 0.029,
+      "max_arm_tau_nm": 0.227
+    },
+    {
+      "id": 63,
+      "file": "trajectories/traj_063.npz",
+      "category": "single_step",
+      "subcategory": "fast",
+      "speed_tier": "fast",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 阶跃响应 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.54,
+      "max_track_err_deg": 0.073,
+      "max_arm_vel_rads": 0.033,
+      "max_arm_tau_nm": 0.239
+    },
+    {
+      "id": 64,
+      "file": "trajectories/traj_064.npz",
+      "category": "single_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 正弦响应 (slow_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.992,
+      "max_track_err_deg": 0.1,
+      "max_arm_vel_rads": 0.044,
+      "max_arm_tau_nm": 0.322
+    },
+    {
+      "id": 65,
+      "file": "trajectories/traj_065.npz",
+      "category": "single_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 正弦响应 (medium_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.916,
+      "max_track_err_deg": 0.091,
+      "max_arm_vel_rads": 0.04,
+      "max_arm_tau_nm": 0.293
+    },
+    {
+      "id": 66,
+      "file": "trajectories/traj_066.npz",
+      "category": "single_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 正弦响应 (fast_sine)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.312,
+      "max_track_err_deg": 0.068,
+      "max_arm_vel_rads": 0.028,
+      "max_arm_tau_nm": 0.211
+    },
+    {
+      "id": 67,
+      "file": "trajectories/traj_067.npz",
+      "category": "single_smooth",
+      "subcategory": "slow_spline",
+      "speed_tier": "slow",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 平滑多点运动 (slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.234,
+      "max_track_err_deg": 0.072,
+      "max_arm_vel_rads": 0.031,
+      "max_arm_tau_nm": 0.23
+    },
+    {
+      "id": 68,
+      "file": "trajectories/traj_068.npz",
+      "category": "single_smooth",
+      "subcategory": "medium_spline",
+      "speed_tier": "medium",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 平滑多点运动 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.711,
+      "max_track_err_deg": 0.145,
+      "max_arm_vel_rads": 0.075,
+      "max_arm_tau_nm": 0.559
+    },
+    {
+      "id": 69,
+      "file": "trajectories/traj_069.npz",
+      "category": "single_smooth",
+      "subcategory": "fast_spline",
+      "speed_tier": "fast",
+      "active_joints": [
+        "gripper"
+      ],
+      "active_joint_indices": [
+        5
+      ],
+      "has_root_joint": false,
+      "description": "单关节 gripper 平滑多点运动 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.69,
+      "max_track_err_deg": 0.104,
+      "max_arm_vel_rads": 0.053,
+      "max_arm_tau_nm": 0.399
+    },
+    {
+      "id": 70,
+      "file": "trajectories/traj_070.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.287,
+      "max_track_err_deg": 0.757,
+      "max_arm_vel_rads": 0.986,
+      "max_arm_tau_nm": 1.659
+    },
+    {
+      "id": 71,
+      "file": "trajectories/traj_071.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.725,
+      "max_track_err_deg": 1.273,
+      "max_arm_vel_rads": 1.608,
+      "max_arm_tau_nm": 1.84
+    },
+    {
+      "id": 72,
+      "file": "trajectories/traj_072.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 7.936,
+      "max_track_err_deg": 1.266,
+      "max_arm_vel_rads": 1.592,
+      "max_arm_tau_nm": 2.046
+    },
+    {
+      "id": 73,
+      "file": "trajectories/traj_073.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.91,
+      "max_track_err_deg": 0.827,
+      "max_arm_vel_rads": 0.988,
+      "max_arm_tau_nm": 0.836
+    },
+    {
+      "id": 74,
+      "file": "trajectories/traj_074.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.486,
+      "max_track_err_deg": 1.112,
+      "max_arm_vel_rads": 1.225,
+      "max_arm_tau_nm": 1.03
+    },
+    {
+      "id": 75,
+      "file": "trajectories/traj_075.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.221,
+      "max_track_err_deg": 1.838,
+      "max_arm_vel_rads": 2.036,
+      "max_arm_tau_nm": 2.227
+    },
+    {
+      "id": 76,
+      "file": "trajectories/traj_076.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 11.075,
+      "max_track_err_deg": 0.745,
+      "max_arm_vel_rads": 0.843,
+      "max_arm_tau_nm": 0.713
+    },
+    {
+      "id": 77,
+      "file": "trajectories/traj_077.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.294,
+      "max_track_err_deg": 0.964,
+      "max_arm_vel_rads": 1.09,
+      "max_arm_tau_nm": 2.25
+    },
+    {
+      "id": 78,
+      "file": "trajectories/traj_078.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.077,
+      "max_track_err_deg": 1.804,
+      "max_arm_vel_rads": 2.217,
+      "max_arm_tau_nm": 2.208
+    },
+    {
+      "id": 79,
+      "file": "trajectories/traj_079.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.687,
+      "max_track_err_deg": 0.909,
+      "max_arm_vel_rads": 0.919,
+      "max_arm_tau_nm": 1.003
+    },
+    {
+      "id": 80,
+      "file": "trajectories/traj_080.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.983,
+      "max_track_err_deg": 1.383,
+      "max_arm_vel_rads": 1.829,
+      "max_arm_tau_nm": 1.834
+    },
+    {
+      "id": 81,
+      "file": "trajectories/traj_081.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.388,
+      "max_track_err_deg": 2.073,
+      "max_arm_vel_rads": 2.433,
+      "max_arm_tau_nm": 2.635
+    },
+    {
+      "id": 82,
+      "file": "trajectories/traj_082.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.801,
+      "max_track_err_deg": 0.706,
+      "max_arm_vel_rads": 0.914,
+      "max_arm_tau_nm": 1.12
+    },
+    {
+      "id": 83,
+      "file": "trajectories/traj_083.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.183,
+      "max_track_err_deg": 0.973,
+      "max_arm_vel_rads": 0.984,
+      "max_arm_tau_nm": 0.877
+    },
+    {
+      "id": 84,
+      "file": "trajectories/traj_084.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.235,
+      "max_track_err_deg": 1.862,
+      "max_arm_vel_rads": 2.537,
+      "max_arm_tau_nm": 2.634
+    },
+    {
+      "id": 85,
+      "file": "trajectories/traj_085.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.287,
+      "max_track_err_deg": 0.815,
+      "max_arm_vel_rads": 1.069,
+      "max_arm_tau_nm": 1.707
+    },
+    {
+      "id": 86,
+      "file": "trajectories/traj_086.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.238,
+      "max_track_err_deg": 1.456,
+      "max_arm_vel_rads": 1.57,
+      "max_arm_tau_nm": 1.483
+    },
+    {
+      "id": 87,
+      "file": "trajectories/traj_087.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.132,
+      "max_track_err_deg": 1.038,
+      "max_arm_vel_rads": 1.132,
+      "max_arm_tau_nm": 1.604
+    },
+    {
+      "id": 88,
+      "file": "trajectories/traj_088.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.962,
+      "max_track_err_deg": 0.845,
+      "max_arm_vel_rads": 0.916,
+      "max_arm_tau_nm": 0.979
+    },
+    {
+      "id": 89,
+      "file": "trajectories/traj_089.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.219,
+      "max_track_err_deg": 1.481,
+      "max_arm_vel_rads": 1.594,
+      "max_arm_tau_nm": 1.558
+    },
+    {
+      "id": 90,
+      "file": "trajectories/traj_090.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.402,
+      "max_track_err_deg": 1.443,
+      "max_arm_vel_rads": 1.493,
+      "max_arm_tau_nm": 1.661
+    },
+    {
+      "id": 91,
+      "file": "trajectories/traj_091.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.215,
+      "max_track_err_deg": 0.74,
+      "max_arm_vel_rads": 0.983,
+      "max_arm_tau_nm": 1.509
+    },
+    {
+      "id": 92,
+      "file": "trajectories/traj_092.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.427,
+      "max_track_err_deg": 1.315,
+      "max_arm_vel_rads": 1.527,
+      "max_arm_tau_nm": 1.318
+    },
+    {
+      "id": 93,
+      "file": "trajectories/traj_093.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.478,
+      "max_track_err_deg": 1.492,
+      "max_arm_vel_rads": 1.639,
+      "max_arm_tau_nm": 1.657
+    },
+    {
+      "id": 94,
+      "file": "trajectories/traj_094.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.388,
+      "max_track_err_deg": 0.984,
+      "max_arm_vel_rads": 0.924,
+      "max_arm_tau_nm": 1.525
+    },
+    {
+      "id": 95,
+      "file": "trajectories/traj_095.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.86,
+      "max_track_err_deg": 0.786,
+      "max_arm_vel_rads": 1.065,
+      "max_arm_tau_nm": 1.629
+    },
+    {
+      "id": 96,
+      "file": "trajectories/traj_096.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.342,
+      "max_track_err_deg": 0.923,
+      "max_arm_vel_rads": 1.007,
+      "max_arm_tau_nm": 1.385
+    },
+    {
+      "id": 97,
+      "file": "trajectories/traj_097.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.534,
+      "max_track_err_deg": 0.889,
+      "max_arm_vel_rads": 0.888,
+      "max_arm_tau_nm": 1.244
+    },
+    {
+      "id": 98,
+      "file": "trajectories/traj_098.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 13.689,
+      "max_track_err_deg": 1.464,
+      "max_arm_vel_rads": 1.557,
+      "max_arm_tau_nm": 1.128
+    },
+    {
+      "id": 99,
+      "file": "trajectories/traj_099.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.279,
+      "max_track_err_deg": 2.045,
+      "max_arm_vel_rads": 2.119,
+      "max_arm_tau_nm": 2.225
+    },
+    {
+      "id": 100,
+      "file": "trajectories/traj_100.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.82,
+      "max_track_err_deg": 0.799,
+      "max_arm_vel_rads": 0.85,
+      "max_arm_tau_nm": 0.631
+    },
+    {
+      "id": 101,
+      "file": "trajectories/traj_101.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.691,
+      "max_track_err_deg": 1.114,
+      "max_arm_vel_rads": 1.163,
+      "max_arm_tau_nm": 1.071
+    },
+    {
+      "id": 102,
+      "file": "trajectories/traj_102.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "fast_root",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.38,
+      "max_track_err_deg": 1.366,
+      "max_arm_vel_rads": 1.779,
+      "max_arm_tau_nm": 2.003
+    },
+    {
+      "id": 103,
+      "file": "trajectories/traj_103.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "slow_root",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint3, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.729,
+      "max_track_err_deg": 0.624,
+      "max_arm_vel_rads": 0.7,
+      "max_arm_tau_nm": 1.053
+    },
+    {
+      "id": 104,
+      "file": "trajectories/traj_104.npz",
+      "category": "root_coupled_smooth",
+      "subcategory": "medium_root",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "has_root_joint": true,
+      "description": "根部联动平滑轨迹 (joint1,joint2,joint3,joint4, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.879,
+      "max_track_err_deg": 1.552,
+      "max_arm_vel_rads": 1.572,
+      "max_arm_tau_nm": 2.014
+    },
+    {
+      "id": 105,
+      "file": "trajectories/traj_105.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.986,
+      "max_track_err_deg": 1.713,
+      "max_arm_vel_rads": 1.767,
+      "max_arm_tau_nm": 2.083
+    },
+    {
+      "id": 106,
+      "file": "trajectories/traj_106.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.311,
+      "max_track_err_deg": 1.941,
+      "max_arm_vel_rads": 2.005,
+      "max_arm_tau_nm": 2.158
+    },
+    {
+      "id": 107,
+      "file": "trajectories/traj_107.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.857,
+      "max_track_err_deg": 1.823,
+      "max_arm_vel_rads": 2.243,
+      "max_arm_tau_nm": 3.223
+    },
+    {
+      "id": 108,
+      "file": "trajectories/traj_108.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.818,
+      "max_track_err_deg": 1.266,
+      "max_arm_vel_rads": 1.857,
+      "max_arm_tau_nm": 2.983
+    },
+    {
+      "id": 109,
+      "file": "trajectories/traj_109.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.061,
+      "max_track_err_deg": 1.659,
+      "max_arm_vel_rads": 1.723,
+      "max_arm_tau_nm": 2.6
+    },
+    {
+      "id": 110,
+      "file": "trajectories/traj_110.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.5,
+      "max_track_err_deg": 1.873,
+      "max_arm_vel_rads": 2.243,
+      "max_arm_tau_nm": 3.488
+    },
+    {
+      "id": 111,
+      "file": "trajectories/traj_111.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.928,
+      "max_track_err_deg": 1.478,
+      "max_arm_vel_rads": 1.669,
+      "max_arm_tau_nm": 2.13
+    },
+    {
+      "id": 112,
+      "file": "trajectories/traj_112.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.903,
+      "max_track_err_deg": 1.615,
+      "max_arm_vel_rads": 2.066,
+      "max_arm_tau_nm": 2.962
+    },
+    {
+      "id": 113,
+      "file": "trajectories/traj_113.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.296,
+      "max_track_err_deg": 1.704,
+      "max_arm_vel_rads": 2.156,
+      "max_arm_tau_nm": 3.748
+    },
+    {
+      "id": 114,
+      "file": "trajectories/traj_114.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.851,
+      "max_track_err_deg": 1.88,
+      "max_arm_vel_rads": 2.069,
+      "max_arm_tau_nm": 2.794
+    },
+    {
+      "id": 115,
+      "file": "trajectories/traj_115.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.912,
+      "max_track_err_deg": 1.55,
+      "max_arm_vel_rads": 1.753,
+      "max_arm_tau_nm": 2.132
+    },
+    {
+      "id": 116,
+      "file": "trajectories/traj_116.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.556,
+      "max_track_err_deg": 1.957,
+      "max_arm_vel_rads": 2.25,
+      "max_arm_tau_nm": 3.381
+    },
+    {
+      "id": 117,
+      "file": "trajectories/traj_117.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "slow_sine",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.087,
+      "max_track_err_deg": 1.687,
+      "max_arm_vel_rads": 1.756,
+      "max_arm_tau_nm": 1.448
+    },
+    {
+      "id": 118,
+      "file": "trajectories/traj_118.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "medium_sine",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.209,
+      "max_track_err_deg": 1.823,
+      "max_arm_vel_rads": 2.297,
+      "max_arm_tau_nm": 2.909
+    },
+    {
+      "id": 119,
+      "file": "trajectories/traj_119.npz",
+      "category": "root_coupled_sine",
+      "subcategory": "fast_sine",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部联动正弦激励 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.365,
+      "max_track_err_deg": 1.939,
+      "max_arm_vel_rads": 2.522,
+      "max_arm_tau_nm": 4.038
+    },
+    {
+      "id": 120,
+      "file": "trajectories/traj_120.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.397,
+      "max_track_err_deg": 2.018,
+      "max_arm_vel_rads": 2.816,
+      "max_arm_tau_nm": 4.661
+    },
+    {
+      "id": 121,
+      "file": "trajectories/traj_121.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.239,
+      "max_track_err_deg": 2.28,
+      "max_arm_vel_rads": 2.835,
+      "max_arm_tau_nm": 4.134
+    },
+    {
+      "id": 122,
+      "file": "trajectories/traj_122.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "medium_point2point",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.214,
+      "max_track_err_deg": 1.342,
+      "max_arm_vel_rads": 1.551,
+      "max_arm_tau_nm": 1.76
+    },
+    {
+      "id": 123,
+      "file": "trajectories/traj_123.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.354,
+      "max_track_err_deg": 2.07,
+      "max_arm_vel_rads": 2.637,
+      "max_arm_tau_nm": 3.722
+    },
+    {
+      "id": 124,
+      "file": "trajectories/traj_124.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.316,
+      "max_track_err_deg": 2.028,
+      "max_arm_vel_rads": 2.777,
+      "max_arm_tau_nm": 4.618
+    },
+    {
+      "id": 125,
+      "file": "trajectories/traj_125.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "medium_point2point",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.365,
+      "max_track_err_deg": 1.54,
+      "max_arm_vel_rads": 1.666,
+      "max_arm_tau_nm": 2.806
+    },
+    {
+      "id": 126,
+      "file": "trajectories/traj_126.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.062,
+      "max_track_err_deg": 2.104,
+      "max_arm_vel_rads": 2.772,
+      "max_arm_tau_nm": 3.287
+    },
+    {
+      "id": 127,
+      "file": "trajectories/traj_127.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.287,
+      "max_track_err_deg": 2.112,
+      "max_arm_vel_rads": 2.697,
+      "max_arm_tau_nm": 3.91
+    },
+    {
+      "id": 128,
+      "file": "trajectories/traj_128.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "medium_point2point",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.548,
+      "max_track_err_deg": 1.336,
+      "max_arm_vel_rads": 1.5,
+      "max_arm_tau_nm": 1.274
+    },
+    {
+      "id": 129,
+      "file": "trajectories/traj_129.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.406,
+      "max_track_err_deg": 2.053,
+      "max_arm_vel_rads": 2.718,
+      "max_arm_tau_nm": 3.29
+    },
+    {
+      "id": 130,
+      "file": "trajectories/traj_130.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.245,
+      "max_track_err_deg": 2.238,
+      "max_arm_vel_rads": 2.654,
+      "max_arm_tau_nm": 3.542
+    },
+    {
+      "id": 131,
+      "file": "trajectories/traj_131.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "medium_point2point",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.302,
+      "max_track_err_deg": 1.423,
+      "max_arm_vel_rads": 1.704,
+      "max_arm_tau_nm": 2.165
+    },
+    {
+      "id": 132,
+      "file": "trajectories/traj_132.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.397,
+      "max_track_err_deg": 2.113,
+      "max_arm_vel_rads": 2.768,
+      "max_arm_tau_nm": 3.942
+    },
+    {
+      "id": 133,
+      "file": "trajectories/traj_133.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "fast_point2point",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2"
+      ],
+      "active_joint_indices": [
+        0,
+        1
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.266,
+      "max_track_err_deg": 2.265,
+      "max_arm_vel_rads": 2.659,
+      "max_arm_tau_nm": 4.089
+    },
+    {
+      "id": 134,
+      "file": "trajectories/traj_134.npz",
+      "category": "root_coupled_step_smooth",
+      "subcategory": "medium_point2point",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2
+      ],
+      "has_root_joint": true,
+      "description": "根部快速点对点阶跃过渡 (joint1,joint2,joint3, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.335,
+      "max_track_err_deg": 1.365,
+      "max_arm_vel_rads": 1.653,
+      "max_arm_tau_nm": 1.812
+    },
+    {
+      "id": 135,
+      "file": "trajectories/traj_135.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.251,
+      "max_track_err_deg": 0.842,
+      "max_arm_vel_rads": 0.893,
+      "max_arm_tau_nm": 0.779
+    },
+    {
+      "id": 136,
+      "file": "trajectories/traj_136.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.191,
+      "max_track_err_deg": 1.458,
+      "max_arm_vel_rads": 1.646,
+      "max_arm_tau_nm": 1.892
+    },
+    {
+      "id": 137,
+      "file": "trajectories/traj_137.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.215,
+      "max_track_err_deg": 2.269,
+      "max_arm_vel_rads": 2.241,
+      "max_arm_tau_nm": 2.529
+    },
+    {
+      "id": 138,
+      "file": "trajectories/traj_138.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.357,
+      "max_track_err_deg": 1.008,
+      "max_arm_vel_rads": 1.029,
+      "max_arm_tau_nm": 1.227
+    },
+    {
+      "id": 139,
+      "file": "trajectories/traj_139.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.051,
+      "max_track_err_deg": 1.486,
+      "max_arm_vel_rads": 1.608,
+      "max_arm_tau_nm": 0.807
+    },
+    {
+      "id": 140,
+      "file": "trajectories/traj_140.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.518,
+      "max_track_err_deg": 1.699,
+      "max_arm_vel_rads": 2.11,
+      "max_arm_tau_nm": 3.204
+    },
+    {
+      "id": 141,
+      "file": "trajectories/traj_141.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 12.191,
+      "max_track_err_deg": 0.836,
+      "max_arm_vel_rads": 0.95,
+      "max_arm_tau_nm": 0.707
+    },
+    {
+      "id": 142,
+      "file": "trajectories/traj_142.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.33,
+      "max_track_err_deg": 1.617,
+      "max_arm_vel_rads": 1.725,
+      "max_arm_tau_nm": 2.94
+    },
+    {
+      "id": 143,
+      "file": "trajectories/traj_143.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.228,
+      "max_track_err_deg": 1.98,
+      "max_arm_vel_rads": 2.3,
+      "max_arm_tau_nm": 1.836
+    },
+    {
+      "id": 144,
+      "file": "trajectories/traj_144.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.379,
+      "max_track_err_deg": 0.956,
+      "max_arm_vel_rads": 0.938,
+      "max_arm_tau_nm": 1.039
+    },
+    {
+      "id": 145,
+      "file": "trajectories/traj_145.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.235,
+      "max_track_err_deg": 1.409,
+      "max_arm_vel_rads": 1.694,
+      "max_arm_tau_nm": 1.616
+    },
+    {
+      "id": 146,
+      "file": "trajectories/traj_146.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.149,
+      "max_track_err_deg": 2.077,
+      "max_arm_vel_rads": 2.358,
+      "max_arm_tau_nm": 1.754
+    },
+    {
+      "id": 147,
+      "file": "trajectories/traj_147.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.399,
+      "max_track_err_deg": 0.879,
+      "max_arm_vel_rads": 1.056,
+      "max_arm_tau_nm": 1.48
+    },
+    {
+      "id": 148,
+      "file": "trajectories/traj_148.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.214,
+      "max_track_err_deg": 1.388,
+      "max_arm_vel_rads": 1.838,
+      "max_arm_tau_nm": 1.862
+    },
+    {
+      "id": 149,
+      "file": "trajectories/traj_149.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.301,
+      "max_track_err_deg": 2.011,
+      "max_arm_vel_rads": 2.099,
+      "max_arm_tau_nm": 1.411
+    },
+    {
+      "id": 150,
+      "file": "trajectories/traj_150.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.303,
+      "max_track_err_deg": 0.91,
+      "max_arm_vel_rads": 1.07,
+      "max_arm_tau_nm": 1.5
+    },
+    {
+      "id": 151,
+      "file": "trajectories/traj_151.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.326,
+      "max_track_err_deg": 1.635,
+      "max_arm_vel_rads": 1.791,
+      "max_arm_tau_nm": 1.949
+    },
+    {
+      "id": 152,
+      "file": "trajectories/traj_152.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.825,
+      "max_track_err_deg": 1.668,
+      "max_arm_vel_rads": 2.201,
+      "max_arm_tau_nm": 3.134
+    },
+    {
+      "id": 153,
+      "file": "trajectories/traj_153.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.354,
+      "max_track_err_deg": 0.817,
+      "max_arm_vel_rads": 0.939,
+      "max_arm_tau_nm": 0.877
+    },
+    {
+      "id": 154,
+      "file": "trajectories/traj_154.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.25,
+      "max_track_err_deg": 1.525,
+      "max_arm_vel_rads": 1.557,
+      "max_arm_tau_nm": 1.584
+    },
+    {
+      "id": 155,
+      "file": "trajectories/traj_155.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.488,
+      "max_track_err_deg": 1.931,
+      "max_arm_vel_rads": 2.244,
+      "max_arm_tau_nm": 2.055
+    },
+    {
+      "id": 156,
+      "file": "trajectories/traj_156.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.827,
+      "max_track_err_deg": 0.817,
+      "max_arm_vel_rads": 0.939,
+      "max_arm_tau_nm": 1.04
+    },
+    {
+      "id": 157,
+      "file": "trajectories/traj_157.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.466,
+      "max_track_err_deg": 1.671,
+      "max_arm_vel_rads": 1.612,
+      "max_arm_tau_nm": 1.203
+    },
+    {
+      "id": 158,
+      "file": "trajectories/traj_158.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.267,
+      "max_track_err_deg": 1.901,
+      "max_arm_vel_rads": 2.249,
+      "max_arm_tau_nm": 2.26
+    },
+    {
+      "id": 159,
+      "file": "trajectories/traj_159.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.428,
+      "max_track_err_deg": 0.85,
+      "max_arm_vel_rads": 0.945,
+      "max_arm_tau_nm": 0.813
+    },
+    {
+      "id": 160,
+      "file": "trajectories/traj_160.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.002,
+      "max_track_err_deg": 1.401,
+      "max_arm_vel_rads": 1.818,
+      "max_arm_tau_nm": 1.786
+    },
+    {
+      "id": 161,
+      "file": "trajectories/traj_161.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.632,
+      "max_track_err_deg": 2.05,
+      "max_arm_vel_rads": 2.094,
+      "max_arm_tau_nm": 1.773
+    },
+    {
+      "id": 162,
+      "file": "trajectories/traj_162.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.317,
+      "max_track_err_deg": 0.962,
+      "max_arm_vel_rads": 0.938,
+      "max_arm_tau_nm": 0.791
+    },
+    {
+      "id": 163,
+      "file": "trajectories/traj_163.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.24,
+      "max_track_err_deg": 1.519,
+      "max_arm_vel_rads": 1.492,
+      "max_arm_tau_nm": 1.641
+    },
+    {
+      "id": 164,
+      "file": "trajectories/traj_164.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.378,
+      "max_track_err_deg": 1.691,
+      "max_arm_vel_rads": 1.962,
+      "max_arm_tau_nm": 2.013
+    },
+    {
+      "id": 165,
+      "file": "trajectories/traj_165.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 10.591,
+      "max_track_err_deg": 0.842,
+      "max_arm_vel_rads": 0.926,
+      "max_arm_tau_nm": 1.089
+    },
+    {
+      "id": 166,
+      "file": "trajectories/traj_166.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.431,
+      "max_track_err_deg": 1.361,
+      "max_arm_vel_rads": 1.546,
+      "max_arm_tau_nm": 1.667
+    },
+    {
+      "id": 167,
+      "file": "trajectories/traj_167.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "fast_full",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.231,
+      "max_track_err_deg": 1.875,
+      "max_arm_vel_rads": 2.246,
+      "max_arm_tau_nm": 1.912
+    },
+    {
+      "id": 168,
+      "file": "trajectories/traj_168.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "slow_full",
+      "speed_tier": "slow",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (5 DOF, slow)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 9.309,
+      "max_track_err_deg": 0.976,
+      "max_arm_vel_rads": 1.013,
+      "max_arm_tau_nm": 1.603
+    },
+    {
+      "id": 169,
+      "file": "trajectories/traj_169.npz",
+      "category": "multi_full_smooth",
+      "subcategory": "medium_full",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多关节平滑轨迹 (6 DOF, medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 8.805,
+      "max_track_err_deg": 1.388,
+      "max_arm_vel_rads": 1.609,
+      "max_arm_tau_nm": 2.56
+    },
+    {
+      "id": 170,
+      "file": "trajectories/traj_170.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.184,
+      "max_track_err_deg": 1.596,
+      "max_arm_vel_rads": 1.851,
+      "max_arm_tau_nm": 1.707
+    },
+    {
+      "id": 171,
+      "file": "trajectories/traj_171.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.012,
+      "max_track_err_deg": 1.909,
+      "max_arm_vel_rads": 2.217,
+      "max_arm_tau_nm": 2.479
+    },
+    {
+      "id": 172,
+      "file": "trajectories/traj_172.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.0,
+      "max_track_err_deg": 1.614,
+      "max_arm_vel_rads": 1.872,
+      "max_arm_tau_nm": 2.185
+    },
+    {
+      "id": 173,
+      "file": "trajectories/traj_173.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.535,
+      "max_track_err_deg": 1.79,
+      "max_arm_vel_rads": 1.859,
+      "max_arm_tau_nm": 2.229
+    },
+    {
+      "id": 174,
+      "file": "trajectories/traj_174.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.643,
+      "max_track_err_deg": 1.422,
+      "max_arm_vel_rads": 1.552,
+      "max_arm_tau_nm": 1.839
+    },
+    {
+      "id": 175,
+      "file": "trajectories/traj_175.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 7.237,
+      "max_track_err_deg": 1.789,
+      "max_arm_vel_rads": 1.878,
+      "max_arm_tau_nm": 1.242
+    },
+    {
+      "id": 176,
+      "file": "trajectories/traj_176.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.065,
+      "max_track_err_deg": 1.799,
+      "max_arm_vel_rads": 1.828,
+      "max_arm_tau_nm": 1.946
+    },
+    {
+      "id": 177,
+      "file": "trajectories/traj_177.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.003,
+      "max_track_err_deg": 1.694,
+      "max_arm_vel_rads": 1.957,
+      "max_arm_tau_nm": 3.327
+    },
+    {
+      "id": 178,
+      "file": "trajectories/traj_178.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.947,
+      "max_track_err_deg": 1.644,
+      "max_arm_vel_rads": 1.918,
+      "max_arm_tau_nm": 2.989
+    },
+    {
+      "id": 179,
+      "file": "trajectories/traj_179.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.994,
+      "max_track_err_deg": 1.84,
+      "max_arm_vel_rads": 2.202,
+      "max_arm_tau_nm": 1.881
+    },
+    {
+      "id": 180,
+      "file": "trajectories/traj_180.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.033,
+      "max_track_err_deg": 1.815,
+      "max_arm_vel_rads": 1.97,
+      "max_arm_tau_nm": 2.464
+    },
+    {
+      "id": 181,
+      "file": "trajectories/traj_181.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.36,
+      "max_track_err_deg": 1.858,
+      "max_arm_vel_rads": 2.259,
+      "max_arm_tau_nm": 2.295
+    },
+    {
+      "id": 182,
+      "file": "trajectories/traj_182.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.927,
+      "max_track_err_deg": 1.498,
+      "max_arm_vel_rads": 1.735,
+      "max_arm_tau_nm": 1.981
+    },
+    {
+      "id": 183,
+      "file": "trajectories/traj_183.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (5 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 4.965,
+      "max_track_err_deg": 1.696,
+      "max_arm_vel_rads": 1.754,
+      "max_arm_tau_nm": 1.897
+    },
+    {
+      "id": 184,
+      "file": "trajectories/traj_184.npz",
+      "category": "multi_full_fourier",
+      "subcategory": "fourier_excitation",
+      "speed_tier": "mixed",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "全臂多频傅里叶激励轨迹 (6 DOF)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.182,
+      "max_track_err_deg": 1.538,
+      "max_arm_vel_rads": 1.7,
+      "max_arm_tau_nm": 1.619
+    },
+    {
+      "id": 185,
+      "file": "trajectories/traj_185.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "fast_task",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.124,
+      "max_track_err_deg": 1.055,
+      "max_arm_vel_rads": 1.106,
+      "max_arm_tau_nm": 0.728
+    },
+    {
+      "id": 186,
+      "file": "trajectories/traj_186.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.311,
+      "max_track_err_deg": 1.147,
+      "max_arm_vel_rads": 1.224,
+      "max_arm_tau_nm": 1.294
+    },
+    {
+      "id": 187,
+      "file": "trajectories/traj_187.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.35,
+      "max_track_err_deg": 1.471,
+      "max_arm_vel_rads": 1.543,
+      "max_arm_tau_nm": 0.841
+    },
+    {
+      "id": 188,
+      "file": "trajectories/traj_188.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "fast_task",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.772,
+      "max_track_err_deg": 1.457,
+      "max_arm_vel_rads": 1.69,
+      "max_arm_tau_nm": 1.062
+    },
+    {
+      "id": 189,
+      "file": "trajectories/traj_189.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.83,
+      "max_track_err_deg": 1.349,
+      "max_arm_vel_rads": 1.435,
+      "max_arm_tau_nm": 1.037
+    },
+    {
+      "id": 190,
+      "file": "trajectories/traj_190.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.771,
+      "max_track_err_deg": 1.996,
+      "max_arm_vel_rads": 2.106,
+      "max_arm_tau_nm": 1.203
+    },
+    {
+      "id": 191,
+      "file": "trajectories/traj_191.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "fast_task",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.145,
+      "max_track_err_deg": 1.556,
+      "max_arm_vel_rads": 1.61,
+      "max_arm_tau_nm": 0.884
+    },
+    {
+      "id": 192,
+      "file": "trajectories/traj_192.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.744,
+      "max_track_err_deg": 1.572,
+      "max_arm_vel_rads": 1.694,
+      "max_arm_tau_nm": 1.064
+    },
+    {
+      "id": 193,
+      "file": "trajectories/traj_193.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.485,
+      "max_track_err_deg": 1.997,
+      "max_arm_vel_rads": 2.321,
+      "max_arm_tau_nm": 1.746
+    },
+    {
+      "id": 194,
+      "file": "trajectories/traj_194.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "fast_task",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.147,
+      "max_track_err_deg": 1.355,
+      "max_arm_vel_rads": 1.368,
+      "max_arm_tau_nm": 0.959
+    },
+    {
+      "id": 195,
+      "file": "trajectories/traj_195.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.116,
+      "max_track_err_deg": 1.471,
+      "max_arm_vel_rads": 1.525,
+      "max_arm_tau_nm": 0.794
+    },
+    {
+      "id": 196,
+      "file": "trajectories/traj_196.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 6.771,
+      "max_track_err_deg": 1.68,
+      "max_arm_vel_rads": 1.951,
+      "max_arm_tau_nm": 1.379
+    },
+    {
+      "id": 197,
+      "file": "trajectories/traj_197.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "fast_task",
+      "speed_tier": "fast",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (fast)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.472,
+      "max_track_err_deg": 1.407,
+      "max_arm_vel_rads": 1.63,
+      "max_arm_tau_nm": 1.091
+    },
+    {
+      "id": 198,
+      "file": "trajectories/traj_198.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.699,
+      "max_track_err_deg": 1.809,
+      "max_arm_vel_rads": 1.885,
+      "max_arm_tau_nm": 1.002
+    },
+    {
+      "id": 199,
+      "file": "trajectories/traj_199.npz",
+      "category": "multi_pick_place_like",
+      "subcategory": "medium_task",
+      "speed_tier": "medium",
+      "active_joints": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5",
+        "gripper"
+      ],
+      "active_joint_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "has_root_joint": true,
+      "description": "类抓取-搬运-放置多关节任务轨迹 (medium)",
+      "duration_s": 6.0,
+      "num_steps": 301,
+      "dt": 0.02,
+      "has_collision": false,
+      "min_clearance_mm": 5.912,
+      "max_track_err_deg": 1.445,
+      "max_arm_vel_rads": 1.589,
+      "max_arm_tau_nm": 1.306
+    }
+  ],
+  "gripper_servo_mapping": {
+    "opening_mm_range": [
+      0.0,
+      60.0
+    ],
+    "half_gap_m_range": [
+      0.0,
+      0.03
+    ],
+    "servo_deg_range": [
+      160.0,
+      20.0
+    ],
+    "formula_deg": "S6_deg = 160.0 - 140.0 * clip(half_gap_m / 0.030, 0, 1)",
+    "formula_rad": "q6_rad = radians(S6_deg - 90.0) in [-1.22173, +1.22173]"
+  }
+}

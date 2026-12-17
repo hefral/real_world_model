@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOFBOT 机械臂 Web 上位机控制台</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot" id="ws-dot"></span>
+        <div>
+          <h1>DOFBOT Web 上位机</h1>
+          <div class="subline" id="hw-info">正在连接 Jetson...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="control-pill">
+        <label for="global-move-time">运动时间(ms)</label>
+        <input type="number" id="global-move-time" min="100" max="5000" step="100" value="800" />
+        <button class="btn btn-xs" data-movetime="300">快 300</button>
+        <button class="btn btn-xs" data-movetime="800">中 800</button>
+        <button class="btn btn-xs" data-movetime="1500">慢 1500</button>
+      </div>
+
+      <label class="toggle-pill" title="启用后，所有运动指令自动限制在标定的软限位范围内">
+        <input type="checkbox" id="soft-limit-toggle" checked />
+        <span>软限位保护</span>
+      </label>
+
+      <label class="toggle-pill" title="关闭时拖动滑块需松手才下发（更安全）；开启时拖动实时跟随">
+        <input type="checkbox" id="live-drag-toggle" />
+        <span>滑块实时跟随</span>
+      </label>
+
+      <button id="btn-torque-on" class="btn btn-primary">🔒 开启扭矩(锁当前位)</button>
+      <button id="btn-torque-off" class="btn btn-danger">🔓 紧急卸力 / 自由拖动 [Esc]</button>
+    </div>
+  </header>
+
+  <div class="status-banner" id="torque-banner">
+    <span id="torque-banner-text">正在读取机械臂状态...</span>
+    <span class="banner-tip">标定建议：先点「紧急卸力」手动掰动各关节并观察左侧 3D 姿态与实测范围 → 点「当前→Min/Max/Home」保存 → 再点「开启扭矩」单独调节各关节与夹爪。</span>
+  </div>
+
+  <main class="layout">
+    <!-- LEFT SIDE: Real-Time 3D URDF Viewer + Camera + Diagnostics -->
+    <aside class="left-panel">
+      <!-- 3D URDF Digital Twin Window -->
+      <section class="panel viewer-panel">
+        <div class="panel-header">
+          <h3>🤖 机械臂实时 3D 状态 (URDF)</h3>
+          <div class="panel-actions">
+            <button class="btn btn-xs" data-view="iso">透视</button>
+            <button class="btn btn-xs" data-view="front">正视</button>
+            <button class="btn btn-xs" data-view="side">侧视</button>
+            <button class="btn btn-xs" data-view="top">俯视</button>
+          </div>
+        </div>
+        <div class="viewer-box">
+          <canvas id="urdf-canvas"></canvas>
+          <div class="viewer-hud-top" id="fk-hud">
+            末端 FK: X -- | Y -- | Z -- mm
+          </div>
+          <div class="viewer-hud-bottom" id="viewer-status">正在初始化 3D 视图...</div>
+        </div>
+      </section>
+
+      <!-- Camera Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>📷 实时摄像头 (/dev/video1)</h3>
+          <div class="panel-actions">
+            <button id="btn-camera-toggle" class="btn btn-sm btn-primary">开启画面</button>
+            <a id="btn-camera-snap" class="btn btn-sm" href="/api/camera/snapshot" target="_blank">抓拍</a>
+          </div>
+        </div>
+        <div class="camera-box" id="camera-box">
+          <img id="camera-img" alt="DOFBOT Camera Feed" style="display:none;" />
+          <div class="camera-hud-top" id="camera-fps-hud" style="display:none;">
+            FPS: --
+          </div>
+          <div class="camera-placeholder" id="camera-placeholder">
+            画面默认关闭以节省 Jetson CPU，点击「开启画面」查看实时视频流
+          </div>
+        </div>
+      </section>
+
+      <!-- Poses & Home Calibration Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>📍 零位 &amp; 点位管理</h3>
+          <button id="btn-set-home-all" class="btn btn-xs btn-accent" title="将当前 6 个实测角度全部设为 Home 零位">当前姿态 → Home</button>
+        </div>
+
+        <form id="save-pose-form" class="pose-form">
+          <input type="text" id="pose-name" placeholder="点位名称（如：抓取准备位）" required />
+          <div class="pose-form-row">
+            <input type="text" id="pose-note" placeholder="备注（可选）" />
+            <input type="number" id="pose-time" value="1000" min="100" max="5000" step="100" title="运动时间 ms" />
+            <button type="submit" class="btn btn-sm btn-primary">保存当前位</button>
+          </div>
+        </form>
+
+        <div id="poses-list" class="poses-list"></div>
+      </section>
+
+      <!-- Hardware Diagnostics & Log -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>🔧 硬件诊断 &amp; 操作日志</h3>
+        </div>
+        <div class="diag-buttons">
+          <button id="btn-ping" class="btn btn-sm">Ping 6 轴</button>
+          <button id="btn-beep" class="btn btn-sm">蜂鸣器测试</button>
+          <button id="btn-export-cal" class="btn btn-sm">导出标定 JSON</button>
+          <button id="btn-reset-cal" class="btn btn-sm btn-warn">恢复默认标定</button>
+        </div>
+        <div class="log-box" id="event-log"></div>
+      </section>
+    </aside>
+
+    <!-- RIGHT / MAIN AREA: 6 Individual Joint & Gripper Controls -->
+    <section class="joints-section">
+      <div class="section-header">
+        <h2>各关节 (S1~S5) &amp; 夹爪 (S6) 独立调节与范围标定</h2>
+        <div class="section-actions">
+          <button id="btn-sync-targets" class="btn btn-sm">同步实测 → 滑块</button>
+          <button id="btn-reset-observed" class="btn btn-sm">清零实测极值</button>
+          <button id="btn-send-all" class="btn btn-sm btn-accent">同步下发 6 轴</button>
+          <button id="btn-go-home" class="btn btn-sm btn-primary">全部回 Home</button>
+        </div>
+      </div>
+
+      <div id="joints-grid" class="joints-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/urdf_viewer.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

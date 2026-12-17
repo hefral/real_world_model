@@ -1,0 +1,11 @@
+# uv / Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Training outputs, checkpoints, TensorBoard logs, eval plots
+runs/
+logs/
+*.png
+*.mp4

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Runtime calibration, poses, logs, and collected datasets
+runtime_data/
+*.log
+*.pid
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# C++ build artifacts
+cpp_deploy/build*/

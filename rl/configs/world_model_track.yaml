@@ -1,0 +1,64 @@
+# DOFBOT Standalone GPU SuperMimic Task Configuration (Dofbot-SuperMimic-v0)
+# Directly comparable to PPO (Dofbot-Track-v0) on the exact same 6-DOF GPU mjlab env & 177/23 dataset.
+
+task_id: Dofbot-SuperMimic-v0
+seed: 42
+experiment_name: dofbot_supermimic
+run_name: supermimic_6dof_gpu
+device: cuda:0
+
+env:
+  num_envs: 1024              # GPU MuJoCo Warp parallel environments (RTX 4060 Ti 16GB)
+  eval_delay_ms: 80.0         # Fixed 80 ms latency for unseen 23-traj val eval (matches play_mjlab.py)
+
+collection:
+  buffer_size: 512            # GPU circular depth per env (1024 * 512 = 524,288 transitions)
+  warmup_steps: 16            # Random-exploration steps per env before first update
+  steps_per_iter: 8           # GPU env steps per outer iter (1024 * 8 = 8,192 transitions/iter)
+  explore_noise_std: 0.10     # Initial SuperMimic Gaussian exploration noise during collection
+  explore_noise_min: 0.025    # Cosine-annealed exploration noise floor for fine precision
+  replay_ratio: 16.0          # SuperMimic Ratio scheduler: update frames per real transition
+  wm_pretrain_rounds: 8       # Brief WM-only fitting rounds right after warmup
+  max_delay_ctrl_steps: 6     # Exact differentiable delay queue covering 0..120 ms (0..60 substeps)
+
+world_model:
+  hidden_dims: [512, 512, 512, 512]
+  use_bf16: false             # Full FP32/TF32 precision for sub-degree dynamics fidelity
+  lr: 0.0003
+  lr_min_ratio: 0.08          # Cosine LR decay floor (3e-4 -> 2.4e-5) for WM & Policy
+  num_batches: 8              # Supervised autoregressive batches per scheduled WM round
+  batch_size: 2048
+  horizon: 10                 # Autoregressive rollout window length (H-1 = 9 predicted steps)
+  use_muon: true              # SuperMimic Muon (hidden 2D Linear) + Adam recipe
+  max_grad_norm: 1.0
+  # Bryson's Rule nominal error scales (weight_i = 1 / nominal_error_i^2)
+  nominal_error_joint_pos: 0.05
+  nominal_error_gripper_pos: 0.05
+  nominal_error_joint_vel: 1.50
+  nominal_error_ee_pos: 0.005 # Differentiable FK end-effector position supervision (m)
+  nominal_error_ee_ori: 0.05  # Differentiable FK end-effector orientation supervision (rad)
+
+policy:
+  actor_hidden_dims: [256, 256]
+  critic_hidden_dims: [256, 256]
+  lr: 0.0003
+  num_batches: 2              # BPTT imagination batches per scheduled policy round
+  batch_size: 2048            # Parallel GPU imagined rollouts per batch
+  horizon: 32                 # SuperMimic default BPTT imagination horizon (32 * 0.02s = 0.64s)
+  gamma: 0.99
+  lam: 0.95
+  survival_masking: false     # Dofbot-Track-v0 has no early failure termination (only time_out)
+  beta2: 0.95                 # SuperMimic Adam beta2 for fast recovery from BPTT grad spikes
+  max_grad_norm: 1.0
+  grad_clip_value: 0.1
+  use_muon: true
+  use_critic: true            # true = Asymmetric Actor-Critic BPTT (SuperMimic); false = pure BPTT
+  critic_epochs: 5
+  critic_minibatches: 4
+
+training:
+  max_iterations: 2000        # Outer GPU collect -> Ratio-scheduled WM & BPTT updates
+  log_interval: 10
+  eval_interval: 50
+  save_interval: 100
+  export_onnx: true

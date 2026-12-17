@@ -1,0 +1,370 @@
+[
+  {
+    "val_idx": 0,
+    "dataset_id": 11,
+    "category": "single_sine",
+    "stem": "val_00_id011_single_sine",
+    "csv": "val_00_id011_single_sine.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      103.61,
+      73.89,
+      38.54,
+      45.49,
+      100.55,
+      131.02
+    ]
+  },
+  {
+    "val_idx": 1,
+    "dataset_id": 16,
+    "category": "single_step",
+    "stem": "val_01_id016_single_step",
+    "csv": "val_01_id016_single_step.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      77.19,
+      74.33,
+      41.65,
+      36.12,
+      92.71,
+      134.89
+    ]
+  },
+  {
+    "val_idx": 2,
+    "dataset_id": 22,
+    "category": "single_sine",
+    "stem": "val_02_id022_single_sine",
+    "csv": "val_02_id022_single_sine.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      94.43,
+      88.79,
+      82.5,
+      47.8,
+      47.17,
+      47.79
+    ]
+  },
+  {
+    "val_idx": 3,
+    "dataset_id": 34,
+    "category": "single_step",
+    "stem": "val_03_id034_single_step",
+    "csv": "val_03_id034_single_step.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      18.26,
+      84.77,
+      106.5,
+      102.65,
+      181.44,
+      61.02
+    ]
+  },
+  {
+    "val_idx": 4,
+    "dataset_id": 58,
+    "category": "single_sine",
+    "stem": "val_04_id058_single_sine",
+    "csv": "val_04_id058_single_sine.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      59.06,
+      91.79,
+      71.68,
+      126.87,
+      134.74,
+      127.01
+    ]
+  },
+  {
+    "val_idx": 5,
+    "dataset_id": 60,
+    "category": "single_smooth",
+    "stem": "val_05_id060_single_smooth",
+    "csv": "val_05_id060_single_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      62.4,
+      75.42,
+      112.24,
+      106.89,
+      49.1,
+      95.5
+    ]
+  },
+  {
+    "val_idx": 6,
+    "dataset_id": 67,
+    "category": "single_smooth",
+    "stem": "val_06_id067_single_smooth",
+    "csv": "val_06_id067_single_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      128.04,
+      99.4,
+      52.43,
+      94.97,
+      179.12,
+      88.05
+    ]
+  },
+  {
+    "val_idx": 7,
+    "dataset_id": 70,
+    "category": "root_coupled_smooth",
+    "stem": "val_07_id070_root_coupled_smooth",
+    "csv": "val_07_id070_root_coupled_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      97.93,
+      76.6,
+      92.2,
+      66.22,
+      186.07,
+      90.16
+    ]
+  },
+  {
+    "val_idx": 8,
+    "dataset_id": 90,
+    "category": "root_coupled_smooth",
+    "stem": "val_08_id090_root_coupled_smooth",
+    "csv": "val_08_id090_root_coupled_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      124.22,
+      82.15,
+      100.85,
+      82.69,
+      140.68,
+      88.37
+    ]
+  },
+  {
+    "val_idx": 9,
+    "dataset_id": 94,
+    "category": "root_coupled_smooth",
+    "stem": "val_09_id094_root_coupled_smooth",
+    "csv": "val_09_id094_root_coupled_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      65.09,
+      101.44,
+      54.44,
+      138.06,
+      42.51,
+      136.02
+    ]
+  },
+  {
+    "val_idx": 10,
+    "dataset_id": 96,
+    "category": "root_coupled_smooth",
+    "stem": "val_10_id096_root_coupled_smooth",
+    "csv": "val_10_id096_root_coupled_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      78.33,
+      95.03,
+      46.49,
+      126.3,
+      77.9,
+      85.4
+    ]
+  },
+  {
+    "val_idx": 11,
+    "dataset_id": 108,
+    "category": "root_coupled_sine",
+    "stem": "val_11_id108_root_coupled_sine",
+    "csv": "val_11_id108_root_coupled_sine.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      88.79,
+      107.88,
+      94.75,
+      70.74,
+      153.64,
+      63.11
+    ]
+  },
+  {
+    "val_idx": 12,
+    "dataset_id": 112,
+    "category": "root_coupled_sine",
+    "stem": "val_12_id112_root_coupled_sine",
+    "csv": "val_12_id112_root_coupled_sine.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      88.48,
+      104.86,
+      69.05,
+      99.45,
+      94.35,
+      81.92
+    ]
+  },
+  {
+    "val_idx": 13,
+    "dataset_id": 126,
+    "category": "root_coupled_step_smooth",
+    "stem": "val_13_id126_root_coupled_step_smooth",
+    "csv": "val_13_id126_root_coupled_step_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      73.05,
+      68.03,
+      72.18,
+      66.69,
+      151.82,
+      132.51
+    ]
+  },
+  {
+    "val_idx": 14,
+    "dataset_id": 134,
+    "category": "root_coupled_step_smooth",
+    "stem": "val_14_id134_root_coupled_step_smooth",
+    "csv": "val_14_id134_root_coupled_step_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      72.1,
+      97.63,
+      59.3,
+      106.94,
+      75.07,
+      59.29
+    ]
+  },
+  {
+    "val_idx": 15,
+    "dataset_id": 136,
+    "category": "multi_full_smooth",
+    "stem": "val_15_id136_multi_full_smooth",
+    "csv": "val_15_id136_multi_full_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      28.86,
+      77.12,
+      43.01,
+      33.5,
+      31.81,
+      81.39
+    ]
+  },
+  {
+    "val_idx": 16,
+    "dataset_id": 157,
+    "category": "multi_full_smooth",
+    "stem": "val_16_id157_multi_full_smooth",
+    "csv": "val_16_id157_multi_full_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      100.75,
+      83.3,
+      99.35,
+      93.9,
+      216.1,
+      58.49
+    ]
+  },
+  {
+    "val_idx": 17,
+    "dataset_id": 165,
+    "category": "multi_full_smooth",
+    "stem": "val_17_id165_multi_full_smooth",
+    "csv": "val_17_id165_multi_full_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      129.06,
+      91.92,
+      96.6,
+      61.22,
+      130.93,
+      85.8
+    ]
+  },
+  {
+    "val_idx": 18,
+    "dataset_id": 169,
+    "category": "multi_full_smooth",
+    "stem": "val_18_id169_multi_full_smooth",
+    "csv": "val_18_id169_multi_full_smooth.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      75.39,
+      65.07,
+      49.07,
+      134.01,
+      139.25,
+      70.88
+    ]
+  },
+  {
+    "val_idx": 19,
+    "dataset_id": 176,
+    "category": "multi_full_fourier",
+    "stem": "val_19_id176_multi_full_fourier",
+    "csv": "val_19_id176_multi_full_fourier.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      86.12,
+      108.56,
+      71.05,
+      91.05,
+      86.16,
+      75.69
+    ]
+  },
+  {
+    "val_idx": 20,
+    "dataset_id": 177,
+    "category": "multi_full_fourier",
+    "stem": "val_20_id177_multi_full_fourier",
+    "csv": "val_20_id177_multi_full_fourier.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      83.51,
+      108.59,
+      117.47,
+      82.06,
+      58.42,
+      67.23
+    ]
+  },
+  {
+    "val_idx": 21,
+    "dataset_id": 188,
+    "category": "multi_pick_place_like",
+    "stem": "val_21_id188_multi_pick_place_like",
+    "csv": "val_21_id188_multi_pick_place_like.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      131.24,
+      95.43,
+      61.25,
+      55.53,
+      192.3,
+      54.76
+    ]
+  },
+  {
+    "val_idx": 22,
+    "dataset_id": 189,
+    "category": "multi_pick_place_like",
+    "stem": "val_22_id189_multi_pick_place_like",
+    "csv": "val_22_id189_multi_pick_place_like.csv",
+    "steps": 299,
+    "start_q_des_deg": [
+      113.39,
+      90.8,
+      71.99,
+      51.04,
+      180.03,
+      39.3
+    ]
+  }
+]

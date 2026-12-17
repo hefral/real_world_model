@@ -1,0 +1,89 @@
+{
+  "arm_model": "Yahboom DOFBOT 6-DOF",
+  "enforce_soft_limits": true,
+  "default_move_time_ms": 800,
+  "joints": [
+    {
+      "id": 1,
+      "name": "S1 底座旋转",
+      "description": "底座水平左右旋转 (Yaw)",
+      "hw_min": 0,
+      "hw_max": 180,
+      "soft_min": 0,
+      "soft_max": 180,
+      "home": 90,
+      "zero_note": "90° 为正前方（待实测确认）"
+    },
+    {
+      "id": 2,
+      "name": "S2 大臂俯仰",
+      "description": "肩部大臂前后俯仰",
+      "hw_min": 0,
+      "hw_max": 180,
+      "soft_min": 15,
+      "soft_max": 165,
+      "home": 90,
+      "zero_note": "90° 约为竖直向上（待实测确认）"
+    },
+    {
+      "id": 3,
+      "name": "S3 小臂俯仰",
+      "description": "肘部小臂俯仰",
+      "hw_min": 0,
+      "hw_max": 180,
+      "soft_min": 10,
+      "soft_max": 170,
+      "home": 90,
+      "zero_note": "90° 约为伸直（待实测确认）"
+    },
+    {
+      "id": 4,
+      "name": "S4 腕部俯仰",
+      "description": "手腕上下俯仰",
+      "hw_min": 0,
+      "hw_max": 180,
+      "soft_min": 10,
+      "soft_max": 170,
+      "home": 90,
+      "zero_note": "90° 约为水平伸直（待实测确认）"
+    },
+    {
+      "id": 5,
+      "name": "S5 腕部旋转",
+      "description": "手腕滚转 (Roll，物理范围 0~270°)",
+      "hw_min": 0,
+      "hw_max": 270,
+      "soft_min": 0,
+      "soft_max": 270,
+      "home": 90,
+      "zero_note": "90° 为默认中位，270° 舵机（待实测确认）"
+    },
+    {
+      "id": 6,
+      "name": "S6 夹爪开合",
+      "description": "末端机械夹爪开合",
+      "hw_min": 0,
+      "hw_max": 180,
+      "soft_min": 20,
+      "soft_max": 160,
+      "home": 90,
+      "zero_note": "注意夹爪完全闭合限位，避免堵转（待实测确认）"
+    }
+  ],
+  "poses": [
+    {
+      "id": "upright",
+      "name": "中位立正 (理论零位)",
+      "joints": [90, 90, 90, 90, 90, 90],
+      "move_time_ms": 1200,
+      "note": "官方默认全 90° 中位姿态"
+    },
+    {
+      "id": "ready",
+      "name": "折叠待机位",
+      "joints": [90, 135, 20, 25, 90, 45],
+      "move_time_ms": 1200,
+      "note": "低重心收拢姿态"
+    }
+  ]
+}

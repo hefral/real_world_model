@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dofbot-rl"
+version = "0.1.0"
+description = "MuJoCo + PPO reinforcement learning for Yahboom DOFBOT trajectory tracking"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "gymnasium>=1.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.15.0",
+    "torch>=2.14.0",
+    "tensorboard>=2.20.0",
+    "pyyaml>=6.0.1",
+    "matplotlib>=3.9.0",
+    "tqdm>=4.66.0",
+    "rich>=13.7.0",
+    "mjlab",
+]
+
+[tool.uv.sources]
+mjlab = { git = "https://github.com/mujocolab/mjlab.git" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["dofbot_rl"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true

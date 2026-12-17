@@ -1,0 +1,201 @@
+id,category,subcategory,speed_tier,active_joints,has_root_joint,min_clearance_mm,max_track_err_deg,max_arm_vel_rads,max_arm_tau_nm,has_collision,description
+0,single_step,sharp_fast,fast,joint1,True,11.508,2.062,2.277,1.549,False,单关节 joint1 阶跃响应 (sharp_fast)
+1,single_step,fast,fast,joint1,True,12.677,1.954,2.13,1.39,False,单关节 joint1 阶跃响应 (fast)
+2,single_step,medium,medium,joint1,True,12.171,1.379,1.52,1.029,False,单关节 joint1 阶跃响应 (medium)
+3,single_step,sharp_fast,fast,joint1,True,10.665,2.128,2.608,2.314,False,单关节 joint1 阶跃响应 (sharp_fast)
+4,single_step,fast,fast,joint1,True,12.28,1.981,2.048,1.05,False,单关节 joint1 阶跃响应 (fast)
+5,single_step,slow,slow,joint1,True,10.553,1.244,1.286,0.66,False,单关节 joint1 阶跃响应 (slow)
+6,single_sine,slow_sine,slow,joint1,True,11.604,0.987,1.196,1.033,False,单关节 joint1 正弦响应 (slow_sine)
+7,single_sine,medium_sine,medium,joint1,True,12.77,1.843,1.902,0.969,False,单关节 joint1 正弦响应 (medium_sine)
+8,single_sine,fast_sine,fast,joint1,True,10.824,1.998,2.391,2.025,False,单关节 joint1 正弦响应 (fast_sine)
+9,single_sine,chirp_sine,mixed,joint1,True,13.335,1.259,1.454,1.128,False,单关节 joint1 正弦响应 (chirp_sine)
+10,single_sine,fast_sine,fast,joint1,True,13.6,1.469,1.543,0.86,False,单关节 joint1 正弦响应 (fast_sine)
+11,single_sine,medium_sine,medium,joint1,True,10.95,1.467,1.809,1.621,False,单关节 joint1 正弦响应 (medium_sine)
+12,single_smooth,slow_spline,slow,joint1,True,11.215,0.253,0.259,0.223,False,单关节 joint1 平滑多点运动 (slow)
+13,single_smooth,medium_spline,medium,joint1,True,10.103,1.11,1.216,0.805,False,单关节 joint1 平滑多点运动 (medium)
+14,single_smooth,fast_spline,fast,joint1,True,12.093,1.536,1.663,1.055,False,单关节 joint1 平滑多点运动 (fast)
+15,single_smooth,medium_spline,medium,joint1,True,12.92,0.963,1.011,0.562,False,单关节 joint1 平滑多点运动 (medium)
+16,single_step,sharp_fast,fast,joint2,True,9.388,2.28,2.555,3.696,False,单关节 joint2 阶跃响应 (sharp_fast)
+17,single_step,fast,fast,joint2,True,9.561,1.906,2.424,3.455,False,单关节 joint2 阶跃响应 (fast)
+18,single_step,medium,medium,joint2,True,5.88,1.47,1.663,2.67,False,单关节 joint2 阶跃响应 (medium)
+19,single_step,sharp_fast,fast,joint2,True,5.97,2.095,2.59,3.613,False,单关节 joint2 阶跃响应 (sharp_fast)
+20,single_step,fast,fast,joint2,True,4.995,1.992,2.524,3.178,False,单关节 joint2 阶跃响应 (fast)
+21,single_step,slow,slow,joint2,True,4.933,0.99,1.284,1.744,False,单关节 joint2 阶跃响应 (slow)
+22,single_sine,slow_sine,slow,joint2,True,6.046,1.612,2.108,2.813,False,单关节 joint2 正弦响应 (slow_sine)
+23,single_sine,medium_sine,medium,joint2,True,5.477,1.717,1.974,2.487,False,单关节 joint2 正弦响应 (medium_sine)
+24,single_sine,fast_sine,fast,joint2,True,6.06,1.57,1.905,2.538,False,单关节 joint2 正弦响应 (fast_sine)
+25,single_sine,chirp_sine,mixed,joint2,True,8.24,1.697,2.02,2.663,False,单关节 joint2 正弦响应 (chirp_sine)
+26,single_sine,fast_sine,fast,joint2,True,9.556,1.674,2.077,2.849,False,单关节 joint2 正弦响应 (fast_sine)
+27,single_sine,medium_sine,medium,joint2,True,4.782,1.832,2.383,3.101,False,单关节 joint2 正弦响应 (medium_sine)
+28,single_smooth,slow_spline,slow,joint2,True,8.205,0.564,0.847,1.551,False,单关节 joint2 平滑多点运动 (slow)
+29,single_smooth,medium_spline,medium,joint2,True,4.928,0.78,1.226,2.223,False,单关节 joint2 平滑多点运动 (medium)
+30,single_smooth,fast_spline,fast,joint2,True,5.412,0.89,1.203,1.984,False,单关节 joint2 平滑多点运动 (fast)
+31,single_smooth,medium_spline,medium,joint2,True,4.859,1.154,1.479,2.043,False,单关节 joint2 平滑多点运动 (medium)
+32,single_step,sharp_fast,fast,joint3,True,10.738,1.905,2.257,1.967,False,单关节 joint3 阶跃响应 (sharp_fast)
+33,single_step,fast,fast,joint3,True,12.539,1.856,2.105,1.608,False,单关节 joint3 阶跃响应 (fast)
+34,single_step,medium,medium,joint3,True,12.704,1.236,1.508,1.432,False,单关节 joint3 阶跃响应 (medium)
+35,single_step,sharp_fast,fast,joint3,True,13.828,2.015,2.229,2.384,False,单关节 joint3 阶跃响应 (sharp_fast)
+36,single_sine,slow_sine,slow,joint3,True,10.48,1.626,1.992,2.098,False,单关节 joint3 正弦响应 (slow_sine)
+37,single_sine,medium_sine,medium,joint3,True,11.297,1.843,2.217,2.009,False,单关节 joint3 正弦响应 (medium_sine)
+38,single_sine,fast_sine,fast,joint3,True,13.254,1.432,1.647,1.458,False,单关节 joint3 正弦响应 (fast_sine)
+39,single_sine,chirp_sine,mixed,joint3,True,11.195,1.545,1.783,1.448,False,单关节 joint3 正弦响应 (chirp_sine)
+40,single_sine,fast_sine,fast,joint3,True,10.903,1.478,1.569,1.74,False,单关节 joint3 正弦响应 (fast_sine)
+41,single_smooth,slow_spline,slow,joint3,True,11.337,0.775,0.904,0.844,False,单关节 joint3 平滑多点运动 (slow)
+42,single_smooth,medium_spline,medium,joint3,True,12.547,0.808,0.943,0.836,False,单关节 joint3 平滑多点运动 (medium)
+43,single_smooth,fast_spline,fast,joint3,True,12.213,1.415,1.739,1.743,False,单关节 joint3 平滑多点运动 (fast)
+44,single_step,sharp_fast,fast,joint4,False,11.528,2.281,2.24,1.171,False,单关节 joint4 阶跃响应 (sharp_fast)
+45,single_step,fast,fast,joint4,False,12.398,2.13,2.181,1.053,False,单关节 joint4 阶跃响应 (fast)
+46,single_step,medium,medium,joint4,False,10.479,1.446,1.448,0.65,False,单关节 joint4 阶跃响应 (medium)
+47,single_sine,slow_sine,slow,joint4,False,11.684,1.716,1.685,0.668,False,单关节 joint4 正弦响应 (slow_sine)
+48,single_sine,medium_sine,medium,joint4,False,13.298,1.766,1.709,0.808,False,单关节 joint4 正弦响应 (medium_sine)
+49,single_sine,fast_sine,fast,joint4,False,10.323,2.193,2.123,1.13,False,单关节 joint4 正弦响应 (fast_sine)
+50,single_sine,chirp_sine,mixed,joint4,False,11.072,1.511,1.509,0.657,False,单关节 joint4 正弦响应 (chirp_sine)
+51,single_smooth,slow_spline,slow,joint4,False,12.874,0.875,0.81,0.355,False,单关节 joint4 平滑多点运动 (slow)
+52,single_smooth,medium_spline,medium,joint4,False,10.101,0.563,0.639,0.781,False,单关节 joint4 平滑多点运动 (medium)
+53,single_smooth,fast_spline,fast,joint4,False,12.913,0.525,0.484,0.22,False,单关节 joint4 平滑多点运动 (fast)
+54,single_step,sharp_fast,fast,joint5,False,11.207,2.009,2.333,0.734,False,单关节 joint5 阶跃响应 (sharp_fast)
+55,single_step,fast,fast,joint5,False,10.573,1.797,2.085,0.655,False,单关节 joint5 阶跃响应 (fast)
+56,single_step,medium,medium,joint5,False,13.632,1.118,1.292,0.492,False,单关节 joint5 阶跃响应 (medium)
+57,single_sine,slow_sine,slow,joint5,False,10.243,1.536,1.78,0.556,False,单关节 joint5 正弦响应 (slow_sine)
+58,single_sine,medium_sine,medium,joint5,False,13.49,1.78,2.066,0.65,False,单关节 joint5 正弦响应 (medium_sine)
+59,single_sine,fast_sine,fast,joint5,False,11.998,1.784,2.07,0.652,False,单关节 joint5 正弦响应 (fast_sine)
+60,single_smooth,slow_spline,slow,joint5,False,11.231,0.788,0.905,0.274,False,单关节 joint5 平滑多点运动 (slow)
+61,single_smooth,medium_spline,medium,joint5,False,13.754,1.006,1.162,0.358,False,单关节 joint5 平滑多点运动 (medium)
+62,single_step,sharp_fast,fast,gripper,False,10.054,0.064,0.029,0.227,False,单关节 gripper 阶跃响应 (sharp_fast)
+63,single_step,fast,fast,gripper,False,13.54,0.073,0.033,0.239,False,单关节 gripper 阶跃响应 (fast)
+64,single_sine,slow_sine,slow,gripper,False,10.992,0.1,0.044,0.322,False,单关节 gripper 正弦响应 (slow_sine)
+65,single_sine,medium_sine,medium,gripper,False,11.916,0.091,0.04,0.293,False,单关节 gripper 正弦响应 (medium_sine)
+66,single_sine,fast_sine,fast,gripper,False,12.312,0.068,0.028,0.211,False,单关节 gripper 正弦响应 (fast_sine)
+67,single_smooth,slow_spline,slow,gripper,False,11.234,0.072,0.031,0.23,False,单关节 gripper 平滑多点运动 (slow)
+68,single_smooth,medium_spline,medium,gripper,False,12.711,0.145,0.075,0.559,False,单关节 gripper 平滑多点运动 (medium)
+69,single_smooth,fast_spline,fast,gripper,False,12.69,0.104,0.053,0.399,False,单关节 gripper 平滑多点运动 (fast)
+70,root_coupled_smooth,slow_root,slow,"joint1,joint2",True,8.287,0.757,0.986,1.659,False,"根部联动平滑轨迹 (joint1,joint2, slow)"
+71,root_coupled_smooth,medium_root,medium,"joint1,joint2,joint3",True,8.725,1.273,1.608,1.84,False,"根部联动平滑轨迹 (joint1,joint2,joint3, medium)"
+72,root_coupled_smooth,fast_root,fast,"joint2,joint3",True,7.936,1.266,1.592,2.046,False,"根部联动平滑轨迹 (joint2,joint3, fast)"
+73,root_coupled_smooth,slow_root,slow,"joint1,joint3",True,9.91,0.827,0.988,0.836,False,"根部联动平滑轨迹 (joint1,joint3, slow)"
+74,root_coupled_smooth,medium_root,medium,"joint1,joint2,joint3,joint4",True,9.486,1.112,1.225,1.03,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, medium)"
+75,root_coupled_smooth,fast_root,fast,"joint1,joint2",True,9.221,1.838,2.036,2.227,False,"根部联动平滑轨迹 (joint1,joint2, fast)"
+76,root_coupled_smooth,slow_root,slow,"joint1,joint2,joint3",True,11.075,0.745,0.843,0.713,False,"根部联动平滑轨迹 (joint1,joint2,joint3, slow)"
+77,root_coupled_smooth,medium_root,medium,"joint2,joint3",True,9.294,0.964,1.09,2.25,False,"根部联动平滑轨迹 (joint2,joint3, medium)"
+78,root_coupled_smooth,fast_root,fast,"joint1,joint3",True,10.077,1.804,2.217,2.208,False,"根部联动平滑轨迹 (joint1,joint3, fast)"
+79,root_coupled_smooth,slow_root,slow,"joint1,joint2,joint3,joint4",True,9.687,0.909,0.919,1.003,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, slow)"
+80,root_coupled_smooth,medium_root,medium,"joint1,joint2",True,8.983,1.383,1.829,1.834,False,"根部联动平滑轨迹 (joint1,joint2, medium)"
+81,root_coupled_smooth,fast_root,fast,"joint1,joint2,joint3",True,9.388,2.073,2.433,2.635,False,"根部联动平滑轨迹 (joint1,joint2,joint3, fast)"
+82,root_coupled_smooth,slow_root,slow,"joint2,joint3",True,8.801,0.706,0.914,1.12,False,"根部联动平滑轨迹 (joint2,joint3, slow)"
+83,root_coupled_smooth,medium_root,medium,"joint1,joint3",True,10.183,0.973,0.984,0.877,False,"根部联动平滑轨迹 (joint1,joint3, medium)"
+84,root_coupled_smooth,fast_root,fast,"joint1,joint2,joint3,joint4",True,9.235,1.862,2.537,2.634,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, fast)"
+85,root_coupled_smooth,slow_root,slow,"joint1,joint2",True,9.287,0.815,1.069,1.707,False,"根部联动平滑轨迹 (joint1,joint2, slow)"
+86,root_coupled_smooth,medium_root,medium,"joint1,joint2,joint3",True,9.238,1.456,1.57,1.483,False,"根部联动平滑轨迹 (joint1,joint2,joint3, medium)"
+87,root_coupled_smooth,fast_root,fast,"joint2,joint3",True,9.132,1.038,1.132,1.604,False,"根部联动平滑轨迹 (joint2,joint3, fast)"
+88,root_coupled_smooth,slow_root,slow,"joint1,joint3",True,9.962,0.845,0.916,0.979,False,"根部联动平滑轨迹 (joint1,joint3, slow)"
+89,root_coupled_smooth,medium_root,medium,"joint1,joint2,joint3,joint4",True,9.219,1.481,1.594,1.558,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, medium)"
+90,root_coupled_smooth,fast_root,fast,"joint1,joint2",True,9.402,1.443,1.493,1.661,False,"根部联动平滑轨迹 (joint1,joint2, fast)"
+91,root_coupled_smooth,slow_root,slow,"joint1,joint2,joint3",True,9.215,0.74,0.983,1.509,False,"根部联动平滑轨迹 (joint1,joint2,joint3, slow)"
+92,root_coupled_smooth,medium_root,medium,"joint2,joint3",True,9.427,1.315,1.527,1.318,False,"根部联动平滑轨迹 (joint2,joint3, medium)"
+93,root_coupled_smooth,fast_root,fast,"joint1,joint3",True,10.478,1.492,1.639,1.657,False,"根部联动平滑轨迹 (joint1,joint3, fast)"
+94,root_coupled_smooth,slow_root,slow,"joint1,joint2,joint3,joint4",True,9.388,0.984,0.924,1.525,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, slow)"
+95,root_coupled_smooth,medium_root,medium,"joint1,joint2",True,8.86,0.786,1.065,1.629,False,"根部联动平滑轨迹 (joint1,joint2, medium)"
+96,root_coupled_smooth,fast_root,fast,"joint1,joint2,joint3",True,9.342,0.923,1.007,1.385,False,"根部联动平滑轨迹 (joint1,joint2,joint3, fast)"
+97,root_coupled_smooth,slow_root,slow,"joint2,joint3",True,9.534,0.889,0.888,1.244,False,"根部联动平滑轨迹 (joint2,joint3, slow)"
+98,root_coupled_smooth,medium_root,medium,"joint1,joint3",True,13.689,1.464,1.557,1.128,False,"根部联动平滑轨迹 (joint1,joint3, medium)"
+99,root_coupled_smooth,fast_root,fast,"joint1,joint2,joint3,joint4",True,9.279,2.045,2.119,2.225,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, fast)"
+100,root_coupled_smooth,slow_root,slow,"joint1,joint2",True,9.82,0.799,0.85,0.631,False,"根部联动平滑轨迹 (joint1,joint2, slow)"
+101,root_coupled_smooth,medium_root,medium,"joint1,joint2,joint3",True,9.691,1.114,1.163,1.071,False,"根部联动平滑轨迹 (joint1,joint2,joint3, medium)"
+102,root_coupled_smooth,fast_root,fast,"joint2,joint3",True,9.38,1.366,1.779,2.003,False,"根部联动平滑轨迹 (joint2,joint3, fast)"
+103,root_coupled_smooth,slow_root,slow,"joint1,joint3",True,12.729,0.624,0.7,1.053,False,"根部联动平滑轨迹 (joint1,joint3, slow)"
+104,root_coupled_smooth,medium_root,medium,"joint1,joint2,joint3,joint4",True,4.879,1.552,1.572,2.014,False,"根部联动平滑轨迹 (joint1,joint2,joint3,joint4, medium)"
+105,root_coupled_sine,slow_sine,slow,"joint1,joint2",True,4.986,1.713,1.767,2.083,False,"根部联动正弦激励 (joint1,joint2, slow)"
+106,root_coupled_sine,medium_sine,medium,"joint1,joint2,joint3",True,5.311,1.941,2.005,2.158,False,"根部联动正弦激励 (joint1,joint2,joint3, medium)"
+107,root_coupled_sine,fast_sine,fast,"joint1,joint2,joint3",True,5.857,1.823,2.243,3.223,False,"根部联动正弦激励 (joint1,joint2,joint3, fast)"
+108,root_coupled_sine,slow_sine,slow,"joint1,joint2",True,4.818,1.266,1.857,2.983,False,"根部联动正弦激励 (joint1,joint2, slow)"
+109,root_coupled_sine,medium_sine,medium,"joint1,joint2,joint3",True,5.061,1.659,1.723,2.6,False,"根部联动正弦激励 (joint1,joint2,joint3, medium)"
+110,root_coupled_sine,fast_sine,fast,"joint1,joint2,joint3",True,6.5,1.873,2.243,3.488,False,"根部联动正弦激励 (joint1,joint2,joint3, fast)"
+111,root_coupled_sine,slow_sine,slow,"joint1,joint2",True,4.928,1.478,1.669,2.13,False,"根部联动正弦激励 (joint1,joint2, slow)"
+112,root_coupled_sine,medium_sine,medium,"joint1,joint2,joint3",True,4.903,1.615,2.066,2.962,False,"根部联动正弦激励 (joint1,joint2,joint3, medium)"
+113,root_coupled_sine,fast_sine,fast,"joint1,joint2,joint3",True,5.296,1.704,2.156,3.748,False,"根部联动正弦激励 (joint1,joint2,joint3, fast)"
+114,root_coupled_sine,slow_sine,slow,"joint1,joint2",True,4.851,1.88,2.069,2.794,False,"根部联动正弦激励 (joint1,joint2, slow)"
+115,root_coupled_sine,medium_sine,medium,"joint1,joint2,joint3",True,4.912,1.55,1.753,2.132,False,"根部联动正弦激励 (joint1,joint2,joint3, medium)"
+116,root_coupled_sine,fast_sine,fast,"joint1,joint2,joint3",True,6.556,1.957,2.25,3.381,False,"根部联动正弦激励 (joint1,joint2,joint3, fast)"
+117,root_coupled_sine,slow_sine,slow,"joint1,joint2",True,5.087,1.687,1.756,1.448,False,"根部联动正弦激励 (joint1,joint2, slow)"
+118,root_coupled_sine,medium_sine,medium,"joint1,joint2,joint3",True,5.209,1.823,2.297,2.909,False,"根部联动正弦激励 (joint1,joint2,joint3, medium)"
+119,root_coupled_sine,fast_sine,fast,"joint1,joint2,joint3",True,5.365,1.939,2.522,4.038,False,"根部联动正弦激励 (joint1,joint2,joint3, fast)"
+120,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2,joint3",True,9.397,2.018,2.816,4.661,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)"
+121,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2",True,9.239,2.28,2.835,4.134,False,"根部快速点对点阶跃过渡 (joint1,joint2, fast)"
+122,root_coupled_step_smooth,medium_point2point,medium,"joint1,joint2,joint3",True,9.214,1.342,1.551,1.76,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, medium)"
+123,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2",True,9.354,2.07,2.637,3.722,False,"根部快速点对点阶跃过渡 (joint1,joint2, fast)"
+124,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2,joint3",True,9.316,2.028,2.777,4.618,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)"
+125,root_coupled_step_smooth,medium_point2point,medium,"joint1,joint2",True,9.365,1.54,1.666,2.806,False,"根部快速点对点阶跃过渡 (joint1,joint2, medium)"
+126,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2,joint3",True,5.062,2.104,2.772,3.287,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)"
+127,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2",True,9.287,2.112,2.697,3.91,False,"根部快速点对点阶跃过渡 (joint1,joint2, fast)"
+128,root_coupled_step_smooth,medium_point2point,medium,"joint1,joint2,joint3",True,10.548,1.336,1.5,1.274,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, medium)"
+129,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2",True,9.406,2.053,2.718,3.29,False,"根部快速点对点阶跃过渡 (joint1,joint2, fast)"
+130,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2,joint3",True,9.245,2.238,2.654,3.542,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)"
+131,root_coupled_step_smooth,medium_point2point,medium,"joint1,joint2",True,9.302,1.423,1.704,2.165,False,"根部快速点对点阶跃过渡 (joint1,joint2, medium)"
+132,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2,joint3",True,9.397,2.113,2.768,3.942,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, fast)"
+133,root_coupled_step_smooth,fast_point2point,fast,"joint1,joint2",True,9.266,2.265,2.659,4.089,False,"根部快速点对点阶跃过渡 (joint1,joint2, fast)"
+134,root_coupled_step_smooth,medium_point2point,medium,"joint1,joint2,joint3",True,9.335,1.365,1.653,1.812,False,"根部快速点对点阶跃过渡 (joint1,joint2,joint3, medium)"
+135,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.251,0.842,0.893,0.779,False,"全臂多关节平滑轨迹 (6 DOF, slow)"
+136,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5",True,8.191,1.458,1.646,1.892,False,"全臂多关节平滑轨迹 (5 DOF, medium)"
+137,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.215,2.269,2.241,2.529,False,"全臂多关节平滑轨迹 (6 DOF, fast)"
+138,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5",True,9.357,1.008,1.029,1.227,False,"全臂多关节平滑轨迹 (5 DOF, slow)"
+139,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,10.051,1.486,1.608,0.807,False,"全臂多关节平滑轨迹 (6 DOF, medium)"
+140,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5",True,8.518,1.699,2.11,3.204,False,"全臂多关节平滑轨迹 (5 DOF, fast)"
+141,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5,gripper",True,12.191,0.836,0.95,0.707,False,"全臂多关节平滑轨迹 (6 DOF, slow)"
+142,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5",True,9.33,1.617,1.725,2.94,False,"全臂多关节平滑轨迹 (5 DOF, medium)"
+143,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.228,1.98,2.3,1.836,False,"全臂多关节平滑轨迹 (6 DOF, fast)"
+144,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5",True,9.379,0.956,0.938,1.039,False,"全臂多关节平滑轨迹 (5 DOF, slow)"
+145,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.235,1.409,1.694,1.616,False,"全臂多关节平滑轨迹 (6 DOF, medium)"
+146,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5",True,10.149,2.077,2.358,1.754,False,"全臂多关节平滑轨迹 (5 DOF, fast)"
+147,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5,gripper",True,8.399,0.879,1.056,1.48,False,"全臂多关节平滑轨迹 (6 DOF, slow)"
+148,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5",True,9.214,1.388,1.838,1.862,False,"全臂多关节平滑轨迹 (5 DOF, medium)"
+149,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.301,2.011,2.099,1.411,False,"全臂多关节平滑轨迹 (6 DOF, fast)"
+150,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5",True,9.303,0.91,1.07,1.5,False,"全臂多关节平滑轨迹 (5 DOF, slow)"
+151,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.326,1.635,1.791,1.949,False,"全臂多关节平滑轨迹 (6 DOF, medium)"
+152,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5",True,8.825,1.668,2.201,3.134,False,"全臂多关节平滑轨迹 (5 DOF, fast)"
+153,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.354,0.817,0.939,0.877,False,"全臂多关节平滑轨迹 (6 DOF, slow)"
+154,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5",True,8.25,1.525,1.557,1.584,False,"全臂多关节平滑轨迹 (5 DOF, medium)"
+155,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,8.488,1.931,2.244,2.055,False,"全臂多关节平滑轨迹 (6 DOF, fast)"
+156,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5",True,10.827,0.817,0.939,1.04,False,"全臂多关节平滑轨迹 (5 DOF, slow)"
+157,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.466,1.671,1.612,1.203,False,"全臂多关节平滑轨迹 (6 DOF, medium)"
+158,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5",True,9.267,1.901,2.249,2.26,False,"全臂多关节平滑轨迹 (5 DOF, fast)"
+159,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5,gripper",True,10.428,0.85,0.945,0.813,False,"全臂多关节平滑轨迹 (6 DOF, slow)"
+160,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5",True,6.002,1.401,1.818,1.786,False,"全臂多关节平滑轨迹 (5 DOF, medium)"
+161,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,8.632,2.05,2.094,1.773,False,"全臂多关节平滑轨迹 (6 DOF, fast)"
+162,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5",True,9.317,0.962,0.938,0.791,False,"全臂多关节平滑轨迹 (5 DOF, slow)"
+163,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.24,1.519,1.492,1.641,False,"全臂多关节平滑轨迹 (6 DOF, medium)"
+164,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5",True,9.378,1.691,1.962,2.013,False,"全臂多关节平滑轨迹 (5 DOF, fast)"
+165,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5,gripper",True,10.591,0.842,0.926,1.089,False,"全臂多关节平滑轨迹 (6 DOF, slow)"
+166,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5",True,9.431,1.361,1.546,1.667,False,"全臂多关节平滑轨迹 (5 DOF, medium)"
+167,multi_full_smooth,fast_full,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,9.231,1.875,2.246,1.912,False,"全臂多关节平滑轨迹 (6 DOF, fast)"
+168,multi_full_smooth,slow_full,slow,"joint1,joint2,joint3,joint4,joint5",True,9.309,0.976,1.013,1.603,False,"全臂多关节平滑轨迹 (5 DOF, slow)"
+169,multi_full_smooth,medium_full,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,8.805,1.388,1.609,2.56,False,"全臂多关节平滑轨迹 (6 DOF, medium)"
+170,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.184,1.596,1.851,1.707,False,全臂多频傅里叶激励轨迹 (6 DOF)
+171,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,5.012,1.909,2.217,2.479,False,全臂多频傅里叶激励轨迹 (5 DOF)
+172,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.0,1.614,1.872,2.185,False,全臂多频傅里叶激励轨迹 (6 DOF)
+173,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,6.535,1.79,1.859,2.229,False,全臂多频傅里叶激励轨迹 (5 DOF)
+174,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.643,1.422,1.552,1.839,False,全臂多频傅里叶激励轨迹 (6 DOF)
+175,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,7.237,1.789,1.878,1.242,False,全臂多频傅里叶激励轨迹 (5 DOF)
+176,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.065,1.799,1.828,1.946,False,全臂多频傅里叶激励轨迹 (6 DOF)
+177,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,5.003,1.694,1.957,3.327,False,全臂多频傅里叶激励轨迹 (5 DOF)
+178,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,4.947,1.644,1.918,2.989,False,全臂多频傅里叶激励轨迹 (6 DOF)
+179,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,4.994,1.84,2.202,1.881,False,全臂多频傅里叶激励轨迹 (5 DOF)
+180,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.033,1.815,1.97,2.464,False,全臂多频傅里叶激励轨迹 (6 DOF)
+181,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,5.36,1.858,2.259,2.295,False,全臂多频傅里叶激励轨迹 (5 DOF)
+182,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,4.927,1.498,1.735,1.981,False,全臂多频傅里叶激励轨迹 (6 DOF)
+183,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5",True,4.965,1.696,1.754,1.897,False,全臂多频傅里叶激励轨迹 (5 DOF)
+184,multi_full_fourier,fourier_excitation,mixed,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.182,1.538,1.7,1.619,False,全臂多频傅里叶激励轨迹 (6 DOF)
+185,multi_pick_place_like,fast_task,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.124,1.055,1.106,0.728,False,类抓取-搬运-放置多关节任务轨迹 (fast)
+186,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.311,1.147,1.224,1.294,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+187,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.35,1.471,1.543,0.841,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+188,multi_pick_place_like,fast_task,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.772,1.457,1.69,1.062,False,类抓取-搬运-放置多关节任务轨迹 (fast)
+189,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.83,1.349,1.435,1.037,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+190,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.771,1.996,2.106,1.203,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+191,multi_pick_place_like,fast_task,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.145,1.556,1.61,0.884,False,类抓取-搬运-放置多关节任务轨迹 (fast)
+192,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.744,1.572,1.694,1.064,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+193,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.485,1.997,2.321,1.746,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+194,multi_pick_place_like,fast_task,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.147,1.355,1.368,0.959,False,类抓取-搬运-放置多关节任务轨迹 (fast)
+195,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.116,1.471,1.525,0.794,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+196,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,6.771,1.68,1.951,1.379,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+197,multi_pick_place_like,fast_task,fast,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.472,1.407,1.63,1.091,False,类抓取-搬运-放置多关节任务轨迹 (fast)
+198,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.699,1.809,1.885,1.002,False,类抓取-搬运-放置多关节任务轨迹 (medium)
+199,multi_pick_place_like,medium_task,medium,"joint1,joint2,joint3,joint4,joint5,gripper",True,5.912,1.445,1.589,1.306,False,类抓取-搬运-放置多关节任务轨迹 (medium)
