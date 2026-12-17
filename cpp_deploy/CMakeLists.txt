@@ -35,3 +35,6 @@ target_link_libraries(bench_loop PRIVATE dofbot_rt_core)
 
 add_executable(rl_runner src/main_rl_runner.cpp)
 target_link_libraries(rl_runner PRIVATE dofbot_rt_core)
+
+add_executable(diag_s5 src/main_diag_s5.cpp)
+target_link_libraries(diag_s5 PRIVATE dofbot_rt_core)

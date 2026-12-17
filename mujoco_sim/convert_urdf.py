@@ -43,8 +43,10 @@ PRIMITIVE_COLLIDERS: dict[str, list[str]] = {
     "base_link": [
         # Flat base plate (covers Jetson/controller deck + front base)
         'name="base_plate_col" type="box" pos="0 -0.070 0.005" size="0.060 0.130 0.005"',
-        # Central cylindrical servo turret
+        # Central cylindrical servo turret (z: 0.010 ~ 0.080 m)
         'name="base_turret_col" type="cylinder" pos="0 0 0.045" size="0.040 0.035"',
+        # Rear controller board / Jetson Nano keep-out box (z: 0.000 ~ 0.080 m, flush with turret height)
+        'name="base_controller_col" type="box" pos="0 -0.120 0.040" size="0.060 0.080 0.040"',
     ],
     "link1": [
         # Shoulder rotary turret & U-bracket

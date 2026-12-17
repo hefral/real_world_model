@@ -20,6 +20,8 @@ REPEATS=3
 MODES="open_loop,ppo"
 START_IDX=0
 END_IDX=22
+INDICES=""
+OVERWRITE=0
 READ_MODE="arm5_sync"
 SETTLE_US=1750
 MOVE_TIME_MS=20
@@ -38,6 +40,8 @@ Usage: $0 [options]
   --modes <list>          Comma-separated modes: open_loop,ppo (default: open_loop,ppo)
   --start-idx <idx>       First val_idx to run (default: 0)
   --end-idx <idx>         Last val_idx to run (default: 22)
+  --indices <list>        Optional comma-separated val_idx list (e.g. 4,5,15,16,17,18,19,20,21,22)
+  --overwrite             Overwrite existing rep_*.csv instead of skipping (useful when re-running a subset)
   --read-mode <mode>      arm5_sync (default) or all6
   --settle-us <us>        I2C read settle delay us (default: 1750 @ 200kHz)
   --move-time-ms <ms>     Servo move_time_ms (default: 20)
@@ -55,6 +59,8 @@ while [[ $# -gt 0 ]]; do
     --modes) MODES="$2"; shift 2 ;;
     --start-idx) START_IDX="$2"; shift 2 ;;
     --end-idx) END_IDX="$2"; shift 2 ;;
+    --indices) INDICES="$2"; shift 2 ;;
+    --overwrite) OVERWRITE=1; shift ;;
     --read-mode) READ_MODE="$2"; shift 2 ;;
     --settle-us) SETTLE_US="$2"; shift 2 ;;
     --move-time-ms) MOVE_TIME_MS="$2"; shift 2 ;;
@@ -107,12 +113,17 @@ ACTUAL_CLK="$(cat /sys/bus/i2c/devices/i2c-1/bus_clk_rate)"
 echo "[Preflight] Verified bus_clk_rate=${ACTUAL_CLK} Hz, CPU=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) kHz"
 
 # 2. Parse trajectory list from manifest.json using python3
-mapfile -t TRAJ_LIST < <(python3 - "${MANIFEST}" "${START_IDX}" "${END_IDX}" <<'PY'
+mapfile -t TRAJ_LIST < <(python3 - "${MANIFEST}" "${START_IDX}" "${END_IDX}" "${INDICES}" <<'PY'
 import json, sys
 items = json.load(open(sys.argv[1]))
 lo, hi = int(sys.argv[2]), int(sys.argv[3])
+idx_filter = set(int(x) for x in sys.argv[4].split(",") if x.strip()) if sys.argv[4].strip() else None
 for it in items:
-    if lo <= int(it["val_idx"]) <= hi:
+    vid = int(it["val_idx"])
+    if idx_filter is not None:
+        if vid in idx_filter:
+            print(f"{it['val_idx']}|{it['dataset_id']}|{it['category']}|{it['stem']}|{it['csv']}|{it['steps']}")
+    elif lo <= vid <= hi:
         print(f"{it['val_idx']}|{it['dataset_id']}|{it['category']}|{it['stem']}|{it['csv']}|{it['steps']}")
 PY
 )
@@ -175,8 +186,8 @@ for entry in "${TRAJ_LIST[@]}"; do
       OUT_CSV="${MODE_DIR}/rep_${rep}.csv"
       DONE_COUNT=$(( DONE_COUNT + 1 ))
 
-      # Resume support: skip if already recorded completely
-      if [[ -f "${OUT_CSV}" ]]; then
+      # Resume support: skip if already recorded completely (unless --overwrite is set)
+      if [[ "${OVERWRITE}" -eq 0 && -f "${OUT_CSV}" ]]; then
         LINES=$(wc -l < "${OUT_CSV}")
         if [[ "${LINES}" -ge "${STEPS}" ]]; then
           SKIP_COUNT=$(( SKIP_COUNT + 1 ))

@@ -111,6 +111,7 @@ class BpttPolicyLearnerCfg:
     num_batches: int = 4
     batch_size: int = 2048
     horizon: int = 32
+    delay_flush_steps: int = 6      # Extra detached-action physics steps to flush delayed commands
     gamma: float = 0.99
     lam: float = 0.95
     survival_masking: bool = False  # Enable only when real env has early termination
@@ -184,8 +185,10 @@ class BpttPolicyLearner:
         rollout_done: list[torch.Tensor] = []
         metric_accum: dict[str, list[torch.Tensor]] = {}
 
+        last_action = torch.zeros((B, self.actor.action_dim), device=device, dtype=torch.float32)
         for t in range(cfg.horizon):
             action = self.actor(actor_obs)
+            last_action = action
             next_obs, reward, term_prob, metrics = self.wm_env.step(action)
             next_actor_obs, next_critic_obs = _unpack_obs(next_obs)
 
@@ -205,7 +208,35 @@ class BpttPolicyLearner:
 
             actor_obs, critic_obs = next_actor_obs, next_critic_obs
 
-        ret = ret + self._bootstrap(critic_obs, survival, term_prob)
+        # Save exact s_H for GAE critic targets before running the delay-flush tail
+        gae_last_obs = critic_obs.detach()
+
+        # Delay-flush tail: flush remaining actions already inside the actuator delay queue
+        # using detached actions (zero action penalty) so late-horizon actions receive their
+        # true tracking gradients instead of only smoothness penalties.
+        flush_steps = max(0, int(cfg.delay_flush_steps))
+        total_steps = cfg.horizon + flush_steps
+        for k in range(flush_steps):
+            t_idx = cfg.horizon + k
+            detached_act = last_action.detach()
+            try:
+                next_obs, reward, term_prob, _ = self.wm_env.step(
+                    detached_act, include_action_penalties=False
+                )
+            except TypeError:
+                next_obs, reward, term_prob, _ = self.wm_env.step(detached_act)
+            next_actor_obs, next_critic_obs = _unpack_obs(next_obs)
+
+            if cfg.survival_masking:
+                surv_eff = torch.where(reward >= 0.0, survival, survival.detach())
+                ret = ret + (cfg.gamma**t_idx) * surv_eff * reward
+                survival = survival * (1.0 - term_prob)
+            else:
+                ret = ret + (cfg.gamma**t_idx) * reward
+
+            actor_obs, critic_obs = next_actor_obs, next_critic_obs
+
+        ret = ret + self._bootstrap(critic_obs, survival, term_prob, horizon_steps=total_steps)
         loss = -ret.mean()
 
         grad_norm = optimize_step(
@@ -226,15 +257,19 @@ class BpttPolicyLearner:
 
         logs.update(
             self._fit_critic(
-                rollout_critic_obs, rollout_rew, rollout_done, critic_obs.detach()
+                rollout_critic_obs, rollout_rew, rollout_done, gae_last_obs
             )
         )
         return logs
 
     def _bootstrap(
-        self, obs: torch.Tensor, survival: torch.Tensor, term_prob: torch.Tensor
+        self,
+        obs: torch.Tensor,
+        survival: torch.Tensor,
+        term_prob: torch.Tensor,
+        horizon_steps: int | None = None,
     ) -> torch.Tensor | float:
-        del obs, survival, term_prob
+        del obs, survival, term_prob, horizon_steps
         return 0.0
 
     def _fit_critic(
@@ -275,7 +310,11 @@ class ActorCriticPolicyLearner(BpttPolicyLearner):
                 pg["lr"] = lr_f
 
     def _bootstrap(
-        self, obs: torch.Tensor, survival: torch.Tensor, term_prob: torch.Tensor
+        self,
+        obs: torch.Tensor,
+        survival: torch.Tensor,
+        term_prob: torch.Tensor,
+        horizon_steps: int | None = None,
     ) -> torch.Tensor:
         self.critic.eval()
         for p in self.critic_params:
@@ -285,7 +324,8 @@ class ActorCriticPolicyLearner(BpttPolicyLearner):
             alive = torch.where(value >= 0.0, survival, survival.detach())
         else:
             alive = 1.0 - term_prob.detach()
-        return (self.cfg.gamma**self.cfg.horizon) * value * alive
+        h = self.cfg.horizon if horizon_steps is None else int(horizon_steps)
+        return (self.cfg.gamma**h) * value * alive
 
     def _fit_critic(
         self,

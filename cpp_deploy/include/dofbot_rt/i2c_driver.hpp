@@ -52,6 +52,8 @@ class I2cArmDriver {
 
   // Read single servo raw 16-bit count and high-precision float angle
   bool read_servo(int sid, float& out_deg, int32_t& out_raw_pos);
+  // Trigger-only helper (writes 0x30+sid = 0x00 without waiting/reading) for STM32 register flush tests
+  bool trigger_servo_read_only(int sid);
 
   // Read all 6 servos sequentially (standard Arm_Lib protocol with configurable settle delay)
   ReadFrame read_all();
@@ -71,6 +73,12 @@ class I2cArmDriver {
                         Vec6i* out_raw_cmd = nullptr,
                         double* out_write_ms = nullptr,
                         std::string* err_msg = nullptr);
+  bool write_single_servo(int sid,
+                          float deg,
+                          uint16_t move_time_ms,
+                          int32_t* out_raw_cmd = nullptr,
+                          double* out_write_ms = nullptr,
+                          std::string* err_msg = nullptr);
 
   // Helper for mock mode
   void mock_set_angles(const Vec6f& deg) { mock_angles_ = deg; }

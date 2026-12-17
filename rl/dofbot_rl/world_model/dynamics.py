@@ -137,6 +137,7 @@ class SuperMimicDynamics(nn.Module):
         hidden_dims: tuple[int, ...] | list[int] = (512, 512, 512),
         sim_ctx_dim: int = 0,
         use_bf16: bool = True,
+        sim_ctx_noise_std: float = 0.10,
     ) -> None:
         super().__init__()
         self.representation = representation
@@ -144,6 +145,7 @@ class SuperMimicDynamics(nn.Module):
         self.num_actions = int(num_actions)
         self.sim_ctx_dim = int(sim_ctx_dim)
         self.use_bf16 = bool(use_bf16)
+        self.sim_ctx_noise_std = float(sim_ctx_noise_std)
 
         self.state_normalizer = EmpiricalNormalization(self.state_dim)
         self.action_normalizer = EmpiricalNormalization(self.num_actions)
@@ -176,6 +178,9 @@ class SuperMimicDynamics(nn.Module):
                 raise ValueError("sim_ctx must be provided when sim_ctx_dim > 0.")
             assert self.sim_ctx_normalizer is not None
             c_norm = self.sim_ctx_normalizer(sim_ctx)
+            # Prevent memorizing static startup env IDs by adding small noise during WM training
+            if self.training and self.sim_ctx_noise_std > 0.0:
+                c_norm = c_norm + torch.randn_like(c_norm) * self.sim_ctx_noise_std
             x = torch.cat([s_norm, a_norm, c_norm], dim=-1)
         else:
             x = torch.cat([s_norm, a_norm], dim=-1)

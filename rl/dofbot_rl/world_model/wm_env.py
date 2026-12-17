@@ -295,7 +295,9 @@ class DofbotMjlabWorldModelEnv:
         return actor_obs, critic_obs
 
     def step(
-        self, action: torch.Tensor
+        self,
+        action: torch.Tensor,
+        include_action_penalties: bool = True,
     ) -> tuple[tuple[torch.Tensor, torch.Tensor], torch.Tensor, torch.Tensor, dict[str, torch.Tensor]]:
         """Advance one differentiable control step through the frozen world model.
 
@@ -351,9 +353,14 @@ class DofbotMjlabWorldModelEnv:
         r_ee_ori = 0.6 * torch.exp(-(ori_angle**2) / (0.20**2))
         r_grip = 1.0 * torch.exp(-grip_err_sq / (0.10**2))
 
-        r_act_rate = -0.35 * torch.sum((act - prev_act) ** 2, dim=-1)
-        r_act_acc = -0.10 * torch.sum((act - 2.0 * prev_act + prev_prev_act) ** 2, dim=-1)
-        r_act_l2 = -0.02 * torch.sum(act * act, dim=-1)
+        if include_action_penalties:
+            r_act_rate = -0.35 * torch.sum((act - prev_act) ** 2, dim=-1)
+            r_act_acc = -0.10 * torch.sum((act - 2.0 * prev_act + prev_prev_act) ** 2, dim=-1)
+            r_act_l2 = -0.02 * torch.sum(act * act, dim=-1)
+        else:
+            r_act_rate = torch.zeros_like(r_jpos_coarse)
+            r_act_acc = torch.zeros_like(r_jpos_coarse)
+            r_act_l2 = torch.zeros_like(r_jpos_coarse)
 
         # Differentiable PD actuator torque regularization matching mjlab joint_torques_l2 (-0.05)
         if self.sim_ctx is not None and self.sim_ctx.shape[-1] >= 17:

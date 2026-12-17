@@ -18,9 +18,6 @@
   <option integrator="implicitfast" timestep="0.002" gravity="0 0 -9.81"/>
 
   <default>
-    <!-- Calibrated to 7.4V bus servo datasheet:
-         Operating torque >= 15 kgf.cm (1.47 N.m), Max stall >= 20 kgf.cm (1.96 N.m),
-         No-load speed <= 0.24 s / 60 deg (4.36 rad/s) -> back-EMF damping ~0.41 N.m.s/rad -->
     <default class="dofbot_joint">
       <joint type="hinge" damping="0.41" armature="0.010" frictionloss="0.04"/>
     </default>
@@ -61,6 +58,7 @@
       <geom name="base_link_visual" class="visual" mesh="base_link" material="base_link_mat"/>
       <geom class="collision" name="base_plate_col" type="box" pos="0 -0.070 0.005" size="0.060 0.130 0.005"/>
       <geom class="collision" name="base_turret_col" type="cylinder" pos="0 0 0.045" size="0.040 0.035"/>
+      <geom class="collision" name="base_controller_col" type="box" pos="0 -0.120 0.040" size="0.060 0.080 0.040"/>
       <body name="link1" pos="0 0 0.06605" quat="0.999985 -0.00540247 0 0">
         <inertial pos="-4.53599e-07 -3.20335e-07 0.0163278" quat="0.50002 0.49998 0.499987 0.500013" mass="0.060727" diaginertia="1.74584e-05 1.54122e-05 1.35042e-05"/>
         <joint name="joint1" class="dofbot_joint" axis="0 0 1" range="-1.5708 1.5708"/>
@@ -137,14 +135,11 @@
   </equality>
 
   <actuator>
-    <!-- Servo datasheet (7.4V): rated >= 1.47 N.m (15 kgf.cm), stall >= 1.96 N.m (20 kgf.cm),
-         no-load speed <= 0.24 s/60 deg (4.36 rad/s). -->
     <position name="act_joint1" joint="joint1" kp="30" kv="0.6" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
     <position name="act_joint2" joint="joint2" kp="38" kv="0.8" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
     <position name="act_joint3" joint="joint3" kp="34" kv="0.7" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
     <position name="act_joint4" joint="joint4" kp="26" kv="0.5" ctrlrange="-1.5708 1.5708" forcerange="-1.96 1.96"/>
     <position name="act_joint5" joint="joint5" kp="22" kv="0.4" ctrlrange="-1.5708 3.1416" forcerange="-1.96 1.96"/>
-    <!-- S6 parallel gripper (same servo through ~25mm linkage): 0.000..0.030m half-gap <-> 160..20 deg -->
     <position name="act_gripper" tendon="gripper_tendon" kp="80" kv="2.0" ctrlrange="0 0.03" forcerange="-20 20"/>
   </actuator>
 

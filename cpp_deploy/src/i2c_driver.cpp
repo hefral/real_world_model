@@ -196,6 +196,13 @@ bool I2cArmDriver::read_servo(int sid, float& out_deg, int32_t& out_raw_pos) {
   return false;
 }
 
+bool I2cArmDriver::trigger_servo_read_only(int sid) {
+  if (sid < 1 || sid > kNumJoints) return false;
+  if (mock_mode_) return true;
+  if (fd_ < 0) return false;
+  return smbus_write_byte_data(static_cast<uint8_t>(kRegServoReadBase + sid), 0x00);
+}
+
 ReadFrame I2cArmDriver::read_all() {
   ReadFrame f;
   f.raw_pos.fill(-1);
@@ -230,6 +237,19 @@ ReadFrame I2cArmDriver::read_arm5() {
       f.raw_pos[i] = raw;
       f.valid[i] = true;
       f.valid_count++;
+    }
+  }
+  // CRITICAL STM32 FIRMWARE WORKAROUND (verified via diag_s5 F1..F5):
+  // On Yahboom DOFBOT STM32 v0.20, whichever arm servo (S1..S5) completes the LAST
+  // 0x30+id read before write_all_servos (0x1E/0x1D) has its next write silently dropped.
+  // A 300 us dummy read transaction on 0x36 (S6) flushes the STM32 read state in ~0.4 ms
+  // with 100.0% S1..S5 validity and >6.5 ms headroom at 50.00 Hz, unlocking ALL 5 arm joints!
+  if (!mock_mode_ && fd_ >= 0) {
+    const uint8_t reg6 = static_cast<uint8_t>(kRegServoReadBase + 6);
+    if (smbus_write_byte_data(reg6, 0x00)) {
+      sleep_us_monotonic(300);
+      uint16_t dummy_word = 0;
+      smbus_read_word_data(reg6, dummy_word);
     }
   }
   f.read_ms = (monotonic_sec() - t0) * 1000.0;
@@ -329,6 +349,51 @@ bool I2cArmDriver::write_all_servos(const Vec6f& deg,
     *err_msg = "I2C write to 0x1E/0x1D failed";
   }
   return ok_p;
+}
+
+bool I2cArmDriver::write_single_servo(int sid,
+                                      float deg,
+                                      uint16_t move_time_ms,
+                                      int32_t* out_raw_cmd,
+                                      double* out_write_ms,
+                                      std::string* err_msg) {
+  if (sid < 1 || sid > kNumJoints) {
+    if (err_msg) *err_msg = "Invalid servo ID";
+    return false;
+  }
+  uint16_t p = deg_to_raw_pos(sid, deg);
+  if (out_raw_cmd) *out_raw_cmd = static_cast<int32_t>(p);
+
+  if (!write_enabled_) {
+    if (out_write_ms) *out_write_ms = 0.0;
+    if (err_msg) *err_msg = "SAFETY BLOCK: I2cArmDriver opened read-only (write_enabled=false)";
+    return false;
+  }
+
+  double t0 = monotonic_sec();
+  if (mock_mode_) {
+    mock_angles_[sid - 1] = deg;
+    if (out_write_ms) *out_write_ms = (monotonic_sec() - t0) * 1000.0;
+    return true;
+  }
+  if (fd_ < 0) {
+    if (err_msg) *err_msg = "I2C bus not open";
+    return false;
+  }
+
+  uint8_t buf[4] = {
+      static_cast<uint8_t>((p >> 8) & 0xFF),
+      static_cast<uint8_t>(p & 0xFF),
+      static_cast<uint8_t>((move_time_ms >> 8) & 0xFF),
+      static_cast<uint8_t>(move_time_ms & 0xFF),
+  };
+  uint8_t reg = static_cast<uint8_t>(kRegServoWriteBase + sid);
+  bool ok = smbus_write_i2c_block_data(reg, buf, 4);
+  if (out_write_ms) *out_write_ms = (monotonic_sec() - t0) * 1000.0;
+  if (!ok && err_msg) {
+    *err_msg = "I2C write to single servo register failed";
+  }
+  return ok;
 }
 
 }  // namespace dofbot_rt

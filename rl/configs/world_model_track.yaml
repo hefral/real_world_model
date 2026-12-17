@@ -8,27 +8,27 @@ run_name: supermimic_6dof_gpu
 device: cuda:0
 
 env:
-  num_envs: 1024              # GPU MuJoCo Warp parallel environments (RTX 4060 Ti 16GB)
+  num_envs: 2048              # GPU MuJoCo Warp parallel environments (2x DR physics diversity)
   eval_delay_ms: 80.0         # Fixed 80 ms latency for unseen 23-traj val eval (matches play_mjlab.py)
 
 collection:
-  buffer_size: 512            # GPU circular depth per env (1024 * 512 = 524,288 transitions)
+  buffer_size: 256            # GPU circular depth per env (2048 * 256 = 524,288 transitions)
   warmup_steps: 16            # Random-exploration steps per env before first update
-  steps_per_iter: 8           # GPU env steps per outer iter (1024 * 8 = 8,192 transitions/iter)
+  steps_per_iter: 4           # GPU env steps per outer iter (2048 * 4 = 8,192 transitions/iter)
   explore_noise_std: 0.10     # Initial SuperMimic Gaussian exploration noise during collection
-  explore_noise_min: 0.025    # Cosine-annealed exploration noise floor for fine precision
+  explore_noise_min: 0.04     # Cosine-annealed exploration noise floor (prevents WM overfitting)
   replay_ratio: 16.0          # SuperMimic Ratio scheduler: update frames per real transition
   wm_pretrain_rounds: 8       # Brief WM-only fitting rounds right after warmup
   max_delay_ctrl_steps: 6     # Exact differentiable delay queue covering 0..120 ms (0..60 substeps)
 
 world_model:
-  hidden_dims: [512, 512, 512, 512]
+  hidden_dims: [512, 512, 512]
   use_bf16: false             # Full FP32/TF32 precision for sub-degree dynamics fidelity
   lr: 0.0003
-  lr_min_ratio: 0.08          # Cosine LR decay floor (3e-4 -> 2.4e-5) for WM & Policy
+  lr_min_ratio: 0.10          # Cosine LR decay floor (3e-4 -> 3e-5) for WM & Policy
   num_batches: 8              # Supervised autoregressive batches per scheduled WM round
   batch_size: 2048
-  horizon: 10                 # Autoregressive rollout window length (H-1 = 9 predicted steps)
+  horizon: 8                  # Autoregressive rollout window length (H-1 = 7 predicted steps)
   use_muon: true              # SuperMimic Muon (hidden 2D Linear) + Adam recipe
   max_grad_norm: 1.0
   # Bryson's Rule nominal error scales (weight_i = 1 / nominal_error_i^2)
